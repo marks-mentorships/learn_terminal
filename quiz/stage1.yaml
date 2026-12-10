@@ -69,3 +69,17 @@ questions:
     explanation: |
       `pwd` prints your current folder. `ls -la` lists everything in it, including hidden files. They are the first two commands to run whenever you are unsure.
     related_item: find_the_secret
+
+  - id: stage1_06
+    difficulty: easy
+    type: multiple_choice
+    prompt: "You ran a long `ssh` command yesterday. What is the fastest way to run it again?"
+    options:
+      a: "Type it again from memory"
+      b: "Press Ctrl + R, type `ssh`, then press Enter"
+      c: "Press Ctrl + L"
+      d: "Press Ctrl + U"
+    answer: b
+    explanation: |
+      Ctrl + R searches every command you ran before. Type a few letters and the newest match appears. Ctrl + L only clears the screen, and Ctrl + U clears the line you are typing.
+    related_item: shortcuts

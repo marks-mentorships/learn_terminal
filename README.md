@@ -13,7 +13,9 @@ This is the course to take before [learn_dbt](https://github.com/MarkPhamm/learn
 - Search with `grep` and `find`, and chain commands with pipes `|`
 - Make scripts executable with `chmod`, and understand `PATH` and "command not found"
 - Customize your shell: `~/.zshrc` / `~/.bashrc`, `alias`, `export`, `source`
+- Edit commands fast with keyboard shortcuts like Ctrl + R, Ctrl + W and Ctrl + A
 - Install tools with Homebrew (Mac) or apt (WSL), set up VSCode's `code` command and uv
+- Speed up daily work with zoxide, eza, lazygit and lzop
 - Configure Git, create an SSH key, and connect to GitHub
 
 ## Before you start
@@ -160,12 +162,12 @@ terminal-learn reset            # start over AND wipe playground/ and answers/
 | Stage | Topics |
 | --- | --- |
 | 0 Setup | What a terminal, a shell and a prompt are · Terminal.app (Mac) · Installing WSL (Windows) |
-| 1 Navigate | `pwd` `ls` `cd` · absolute and relative paths · hidden files |
+| 1 Navigate | `pwd` `ls` `cd` · absolute and relative paths · hidden files · command line shortcuts |
 | 2 Files | `mkdir` `touch` `cp` `mv` `rm` · `cat` `less` `head` `tail` · `>` and `>>` |
 | 3 Search & Pipes | `grep` · `find` · `wc` `sort` `uniq` and `\|` |
 | 4 Permissions & Processes | `chmod` and running scripts · `which` and `PATH` · `ps` `kill` Ctrl-C |
 | 5 Shell Config | `~/.zshrc` / `~/.bashrc` · `alias` · `export` · adding to `PATH` · `source` |
-| 6 Tools | Homebrew (Mac) / apt (WSL) · Oh My Zsh · terminal apps · VSCode `code` · WSL files · uv |
+| 6 Tools | Homebrew (Mac) / apt (WSL) · Oh My Zsh · zoxide, eza, lazygit, lzop · terminal apps · VSCode `code` · WSL files · uv |
 | 7 Git & SSH | `git config` · `ssh-keygen` · GitHub SSH · `gh auth login` · daily `gh` commands |
 
 ## Next steps

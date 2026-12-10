@@ -47,6 +47,29 @@ Change the name between the quotes, then run `source ~/.zshrc`. Good starting po
 
 ![The new ~/.zshrc file with ZSH_THEME on top for the prompt theme, the plugins line with names separated by spaces, the source line, and a spot at the bottom for your own aliases. Then run source ~/.zshrc.](../../images/stage6/oh_my_zsh/03_zshrc_anatomy.png)
 
+### A theme to try: `jonathan`
+
+`jonathan` draws a line across the whole window. It shows your folder and Git branch on the first line, plus the time, your user name and your computer name. It needs no special font. The top of your `~/.zshrc` looks like this:
+
+```bash
+# Path to your Oh My Zsh installation.
+export ZSH="$HOME/.oh-my-zsh"
+
+ZSH_THEME="jonathan"
+
+source $ZSH/oh-my-zsh.sh
+```
+
+You will run `source ~/.zshrc` a lot while you try themes. Give it a short name with an alias at the bottom of the file:
+
+```bash
+alias refresh='source ~/.zshrc'
+```
+
+To switch themes later, change the `ZSH_THEME` value, save, and type `refresh`.
+
+![In ~/.zshrc, ZSH_THEME="jonathan" sets the look and plugins=(git) is where plugins go. Change ZSH_THEME, run refresh, which is source ~/.zshrc, and you get the new prompt.](../../images/stage6/oh_my_zsh/06_jonathan_theme.png)
+
 ## Plugins
 
 Plugins are listed in `~/.zshrc`:

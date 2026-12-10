@@ -67,6 +67,11 @@ stages:
               expected: "lantern-sky-7"
               message: "Write only the secret word from the hidden file into answers/hidden_files.txt (see the exercise page)."
 
+      - id: shortcuts
+        title: "Command line shortcuts"
+        type: lesson
+        file: lessons/stage1/shortcuts.html
+
       - id: find_the_secret
         title: "Find the secret"
         type: exercise
@@ -375,6 +380,11 @@ stages:
         type: lesson
         platform: mac
         file: lessons/stage6/oh_my_zsh.html
+
+      - id: cli_tools
+        title: "CLI tools: zoxide, eza, lazygit, lzop"
+        type: lesson
+        file: lessons/stage6/cli_tools.html
 
       - id: terminal_apps
         title: "Terminal apps"

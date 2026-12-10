@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Command line shortcuts</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>Command line shortcuts</h1>
+<p><strong>There is no exercise.</strong> Read this once, then practice in your second tab. These keys work on the line where you type commands, in every folder and every project.</p>
+<p>You already know two of them: <strong>Tab</strong> completes a name, and the <strong>Up arrow</strong> brings back the last command. The rest let you fix a long command without the mouse and without retyping it.</p>
+<p><img alt="The command dbt run -s fct_orders --defer with the cursor after fct_orders. Ctrl+W deletes the word fct_orders. Ctrl+U clears everything before the cursor. Ctrl+A jumps to the start and Ctrl+E jumps to the end." src="../../images/stage1/shortcuts/01_cursor_keys.png" /></p>
+<h2>Move the cursor</h2>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + A</strong></td>
+<td>Jump to the start of the line</td>
+</tr>
+<tr>
+<td><strong>Ctrl + E</strong></td>
+<td>Jump to the end of the line</td>
+</tr>
+<tr>
+<td><strong>Ctrl + B</strong></td>
+<td>One letter back</td>
+</tr>
+<tr>
+<td><strong>Ctrl + F</strong></td>
+<td>One letter forward</td>
+</tr>
+<tr>
+<td><strong>Option + B</strong> (Mac) / <strong>Alt + B</strong> (WSL)</td>
+<td>One word back</td>
+</tr>
+<tr>
+<td><strong>Option + F</strong> (Mac) / <strong>Alt + F</strong> (WSL)</td>
+<td>One word forward</td>
+</tr>
+<tr>
+<td><strong>Option + click</strong> (Mac)</td>
+<td>Put the cursor where you click</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Option keys on a Mac.</strong> In Terminal.app, Option + B types a symbol until you turn on Settings, then Profiles, then Keyboard, then <strong>Use Option as Meta key</strong>. In iTerm2, set Settings, then Profiles, then Keys, then <strong>Left Option key</strong> to <strong>Esc+</strong>.</p>
+<h2>Delete</h2>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + W</strong></td>
+<td>Delete the word before the cursor</td>
+</tr>
+<tr>
+<td><strong>Ctrl + U</strong></td>
+<td>Clear the line. On Mac (zsh) it clears all of it. On WSL (bash) it clears everything before the cursor</td>
+</tr>
+</tbody>
+</table>
+<h2>History and the screen</h2>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Up arrow</strong></td>
+<td>The previous command. Press again to go further back</td>
+</tr>
+<tr>
+<td><strong>Ctrl + R</strong></td>
+<td>Search every command you ran before</td>
+</tr>
+<tr>
+<td><strong>Tab</strong></td>
+<td>Complete a command or file name</td>
+</tr>
+<tr>
+<td><strong>Ctrl + L</strong></td>
+<td>Clear the screen. Same as typing <code>clear</code></td>
+</tr>
+<tr>
+<td><strong>Ctrl + C</strong></td>
+<td>Stop the command that is running, or throw away the line you are typing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ctrl + R</strong> saves the most time. Press it, then type a few letters of an old command, such as <code>ssh</code>. The newest match appears. Press <strong>Ctrl + R</strong> again for older matches. <strong>Enter</strong> runs it. <strong>Right arrow</strong> puts it on the line so you can edit it first. <strong>Ctrl + G</strong> cancels.</p>
+<h2>Try it</h2>
+<p>In your second tab, type this, but do <strong>not</strong> press Enter:</p>
+<pre><code class="language-bash">$ echo one two three four
+</code></pre>
+<ol>
+<li>Press <strong>Ctrl + W</strong>. <code>four</code> is gone.</li>
+<li>Press <strong>Ctrl + A</strong>, then <strong>Ctrl + E</strong>. The cursor jumps to the start, then to the end.</li>
+<li>Press <strong>Ctrl + U</strong>. The line is empty.</li>
+<li>Press <strong>Ctrl + R</strong> and type <code>cd</code>. Your last <code>cd</code> comes back. Press <strong>Ctrl + G</strong> to cancel.</li>
+</ol>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Ctrl + S froze the terminal.</strong> That pauses output on some setups. Press <strong>Ctrl + Q</strong> to unfreeze it.</li>
+<li><strong>You pressed Cmd instead of Ctrl on a Mac.</strong> These are <strong>Control</strong> keys. Cmd + W closes the tab.</li>
+<li><strong>Option + B typed <code>∫</code>.</strong> Turn on the Option key setting above.</li>
+</ul>
+<p>Press <code>n</code> to continue.</p>
+</body>
+</html>

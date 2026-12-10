@@ -40,6 +40,20 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 </code></pre>
 <p>Change the name between the quotes, then run <code>source ~/.zshrc</code>. Good starting points: <code>robbyrussell</code> (the default), <code>agnoster</code> (needs a special font), <code>random</code> (a surprise each time you open a terminal). The full list with screenshots is on the Oh My Zsh wiki.</p>
 <p><img alt="The new ~/.zshrc file with ZSH_THEME on top for the prompt theme, the plugins line with names separated by spaces, the source line, and a spot at the bottom for your own aliases. Then run source ~/.zshrc." src="../../images/stage6/oh_my_zsh/03_zshrc_anatomy.png" /></p>
+<h3>A theme to try: <code>jonathan</code></h3>
+<p><code>jonathan</code> draws a line across the whole window. It shows your folder and Git branch on the first line, plus the time, your user name and your computer name. It needs no special font. The top of your <code>~/.zshrc</code> looks like this:</p>
+<pre><code class="language-bash"># Path to your Oh My Zsh installation.
+export ZSH=&quot;$HOME/.oh-my-zsh&quot;
+
+ZSH_THEME=&quot;jonathan&quot;
+
+source $ZSH/oh-my-zsh.sh
+</code></pre>
+<p>You will run <code>source ~/.zshrc</code> a lot while you try themes. Give it a short name with an alias at the bottom of the file:</p>
+<pre><code class="language-bash">alias refresh='source ~/.zshrc'
+</code></pre>
+<p>To switch themes later, change the <code>ZSH_THEME</code> value, save, and type <code>refresh</code>.</p>
+<p><img alt="In ~/.zshrc, ZSH_THEME=&quot;jonathan&quot; sets the look and plugins=(git) is where plugins go. Change ZSH_THEME, run refresh, which is source ~/.zshrc, and you get the new prompt." src="../../images/stage6/oh_my_zsh/06_jonathan_theme.png" /></p>
 <h2>Plugins</h2>
 <p>Plugins are listed in <code>~/.zshrc</code>:</p>
 <pre><code class="language-bash">plugins=(git)

@@ -67,3 +67,17 @@ questions:
     explanation: |
       `uv --version` prints something like `uv 0.9.5`. If you get `command not found`, open a new tab so your PATH is reloaded.
     related_item: uv_python
+
+  - id: stage6_06
+    difficulty: medium
+    type: multiple_choice
+    prompt: "You set up zoxide with `--cmd cd`. You are in `~/work/dbt` and type `cd airflow`. There is no `airflow` folder here, but you often work in `~/work/airflow`. What happens?"
+    options:
+      a: "`cd: no such file or directory`"
+      b: "zoxide jumps to `~/work/airflow`"
+      c: "zoxide creates a new `airflow` folder"
+      d: "zoxide searches the whole disk, which takes minutes"
+    answer: b
+    explanation: |
+      zoxide remembers the folders you visit. When the name is not a real path here, it jumps to the best match it has seen. It only knows folders you visited after you installed it.
+    related_item: cli_tools
