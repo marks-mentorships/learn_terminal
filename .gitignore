@@ -6,6 +6,7 @@ __pycache__/
 
 # Per-machine learner state: never committed
 progress.txt
+curriculum.html
 playground/
 answers/*
 !answers/.gitkeep

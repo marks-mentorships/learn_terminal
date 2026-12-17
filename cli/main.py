@@ -3,7 +3,6 @@
 
 import html
 import os
-import tempfile
 import webbrowser
 import typer
 from pathlib import Path
@@ -11,7 +10,7 @@ from rich.console import Console
 from rich.markdown import Markdown
 from rich.panel import Panel
 
-from cli.curriculum import CURRICULUM, CurriculumItem, get_index, get_item, get_stage_items, is_last_in_stage, reset_all_exercises, reset_exercise, seed_exercise
+from cli.curriculum import CURRICULUM, ROOT, CurriculumItem, get_index, get_item, get_stage_items, is_last_in_stage, reset_all_exercises, reset_exercise, seed_exercise
 from cli.state import is_done, is_skipped, is_verified, load_state, mark_done, mark_skipped, mark_verified, save_state, unmark_verified
 
 # ---------------------------------------------------------------------------
@@ -507,7 +506,6 @@ def curriculum() -> None:
         stage = stages.setdefault(item.stage_id, {"title": item.stage_title, "rows": []})
         stage["rows"].append((i + 1, item))
 
-    root = Path(__file__).resolve().parent.parent
     current = load_state().get("current")
     rows_html: list[str] = []
     for stage in stages.values():
@@ -518,16 +516,17 @@ def curriculum() -> None:
             path = item.lesson_path
             title = html.escape(item.title)
             here = ' class="here"' if item.id == current else ""
-            label = (f'<a href="{path.resolve().as_uri()}" target="_blank">{title}</a>'
+            label = (f'<a href="{path.relative_to(ROOT).as_posix()}" target="_blank">{title}</a>'
                      if path and path.exists() else f'<span class="missing">{title}</span>')
             note = '<span class="you">you are here</span>' if here else ""
             rows_html.append(f'<li{here}><span class="pos">{pos}</span>'
                              f'<span class="tag">{kind}</span>{label}{note}</li>')
         rows_html.append("</ul>")
 
-    cover = root / "images" / "readme" / "readme_cover.png"
-    cover_html = f'<img class="cover" src="{cover.as_uri()}" alt="learn-terminal cover">' if cover.exists() else ""
-    font = (root / "images" / "fonts" / "architects-daughter.woff2").as_uri()
+    # Relative URLs: on WSL a Windows browser opens the page and can't resolve file:///home/... paths.
+    cover_html = ('<img class="cover" src="images/readme/readme_cover.png" alt="learn-terminal cover">'
+                  if (ROOT / "images" / "readme" / "readme_cover.png").exists() else "")
+    font = "images/fonts/architects-daughter.woff2"
     # draw-like-me style: ink on white, handwriting, violet highlighter, one blue accent
     page = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>{COURSE_NAME} — curriculum</title>
@@ -559,11 +558,11 @@ li.here {{ border-color: #2f6fdb; border-width: 3.5px; }}
 <div class="sig">AE Handbook</div>
 </body></html>
 """
-    fd, tmp_path = tempfile.mkstemp(suffix="_curriculum.html", prefix=f"{COURSE_NAME}_")
-    with os.fdopen(fd, "w") as f:
-        f.write(page)
+    # Written inside the course root (gitignored) so the relative links above resolve.
+    out = ROOT / "curriculum.html"
+    out.write_text(page, encoding="utf-8")
     console.print(f"[dim]Opening curriculum index ({len(CURRICULUM)} items)...[/]")
-    webbrowser.open(Path(tmp_path).as_uri())
+    webbrowser.open(out.resolve().as_uri())
 
 
 @app.command()
