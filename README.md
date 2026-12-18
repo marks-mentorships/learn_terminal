@@ -140,6 +140,7 @@ The course runs in one terminal window. **Do the exercises in a second window or
 | `v` | Check your work |
 | `h` | Show hints |
 | `n` | Next item (an exercise must pass first) |
+| `s` | Skip this exercise if you already know it. `list` marks it skipped until it passes |
 | `p` | Previous item |
 | `c` | Open the full curriculum in your browser |
 | `x` | Reset this exercise's playground folder |
