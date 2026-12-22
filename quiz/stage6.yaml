@@ -21,7 +21,7 @@ questions:
     options:
       a: "`sudo apt remove tree`, then install again"
       b: "`sudo apt update`, then install again"
-      c: "`brew install tree`, because apt is too old"
+      c: "`brew install tree`"
       d: "`sudo apt upgrade tree`, then install again"
     answer: b
     explanation: |
@@ -35,7 +35,7 @@ questions:
     options:
       a: "`/mnt/c/Users/you/Documents`, so Windows apps can open them"
       b: "`/mnt/c/Users/you/Desktop`, where they are easy to find"
-      c: "Any folder, because all folders in WSL are equally fast"
+      c: "It makes no difference"
       d: "`~/projects` inside Ubuntu"
     answer: d
     explanation: |
@@ -50,7 +50,7 @@ questions:
       a: "No, only use one from the tool's official website"
       b: "Yes, if the command is short, because short commands cannot do much damage"
       c: "Yes, if the URL starts with `https`, because that means the script was checked"
-      d: "Yes, if you leave out `sudo`, because then the script cannot touch your files"
+      d: "No, `curl ... | sh` is never safe, even from the tool's official website"
     answer: a
     explanation: |
       `curl ... | sh` runs a script from the internet with your permissions without you reading it. Only use it with the URL on the tool's official website, such as brew.sh or docs.astral.sh/uv.

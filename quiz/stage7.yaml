@@ -91,7 +91,7 @@ questions:
     options:
       a: "`cd` into a repo folder, or add `--repo OWNER/REPO`"
       b: "Run `gh auth login` again, because your login to GitHub has expired"
-      c: "Run `sudo gh pr list`, because `gh` needs admin rights to read a repo"
+      c: "Use `sudo gh pr list`"
       d: "Delete `~/.ssh` and make a new key, because GitHub rejected the old one"
     answer: a
     explanation: |

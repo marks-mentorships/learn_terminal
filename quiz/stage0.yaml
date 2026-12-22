@@ -6,7 +6,7 @@ questions:
     prompt: "What is the difference between a terminal and a shell?"
     options:
       a: "The terminal is the window; the shell is the program inside it that reads and runs your commands"
-      b: "The terminal and the shell are two names for one program that shows the window and also runs your commands"
+      b: "They are two names for the same thing"
       c: "The shell is the window you open; the terminal is the program inside it that reads and runs your commands"
       d: "The terminal is the program that Mac computers use; the shell is the one that Windows computers use instead"
     answer: a
@@ -20,7 +20,7 @@ questions:
     prompt: "Which shell does a current Mac use by default, and which does Ubuntu on WSL use?"
     options:
       a: "Mac: bash. WSL: zsh, the newer shell"
-      b: "Both use zsh, so commands never differ"
+      b: "Both use zsh"
       c: "Mac: zsh. WSL: bash"
       d: "Mac: zsh. WSL: PowerShell, as on Windows"
     answer: c
@@ -35,7 +35,7 @@ questions:
     options:
       a: "`$ ls -la`, with the `$` and the space"
       b: "`$ls -la`, with no space after the `$`"
-      c: "`ls`, then press Enter, then `-la`"
+      c: "`ls` only"
       d: "`ls -la`, without the `$`"
     answer: d
     explanation: |

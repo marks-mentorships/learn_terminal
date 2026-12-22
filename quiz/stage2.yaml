@@ -19,7 +19,7 @@ questions:
     type: multiple_choice
     prompt: "What does `mv notes.txt old_notes.txt` do when `old_notes.txt` does not exist?"
     options:
-      a: "Copies `notes.txt` and keeps both of the files"
+      a: "Copies the file"
       b: "Stops with an error because the new file is missing"
       c: "Renames `notes.txt` to `old_notes.txt`"
       d: "Deletes `notes.txt` and leaves an empty new file"
@@ -35,7 +35,7 @@ questions:
     options:
       a: "The file moves to the Trash, where you can restore it"
       b: "The terminal always asks you to confirm before it deletes"
-      c: "The file is only deleted if it is already empty of text"
+      c: "It only deletes empty files"
       d: "The file is deleted for good, there is no undo"
     answer: d
     explanation: |
@@ -53,7 +53,7 @@ questions:
       d: "`less -n 5 app.log`"
     answer: a
     explanation: |
-      `tail -n 5` prints the last 5 lines. `head` prints the first lines. `cat` would print all 50,000, and `less` is a viewer for scrolling the whole file.
+      `tail -n 5` prints the last 5 lines. `head` prints the first lines. `cat -n app.log | head -n 5` prints the first 5 lines, numbered, and `less` is a viewer for scrolling the whole file.
     related_item: read_files
 
   - id: stage2_05
@@ -64,7 +64,7 @@ questions:
       a: "The two old lines and then `Wednesday` on a new line"
       b: "The two old lines only, because nothing was changed"
       c: "Only `Wednesday`: `>` replaces the whole file"
-      d: "`Wednesday` on the first line, then the two old lines"
+      d: "An error, because the file already exists"
     answer: c
     explanation: |
       `>` replaces everything in the file. To keep the old lines and add a new one, use `>>` (append).

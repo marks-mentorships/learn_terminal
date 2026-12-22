@@ -49,7 +49,7 @@ questions:
     options:
       a: "`cd ..` and then `ls`"
       b: "`ls -la`"
-      c: "`ls -l` for a long list"
+      c: "`ls -x`"
       d: "`clear` and then `ls`"
     answer: b
     explanation: |

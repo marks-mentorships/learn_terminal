@@ -22,7 +22,7 @@ questions:
       a: "Everyone can read, write and run the file, including other users"
       b: "Owner can read and run. Everyone else can read, write and run"
       c: "Owner can read, write and run. Everyone else can read and run"
-      d: "The file takes up 755 bytes of space on the disk of the computer"
+      d: "The file is 755 bytes large"
     answer: c
     explanation: |
       Each digit is one group: owner, group, others. Read = 4, write = 2, execute = 1. So 7 = 4+2+1 (everything) and 5 = 4+1 (read and run). `chmod 777` lets everyone read, write and run, which is almost never a good idea.
@@ -47,7 +47,7 @@ questions:
     type: multiple_choice
     prompt: "`command not found` for a program you know you installed most likely means..."
     options:
-      a: "The program is broken and has to be downloaded and installed again"
+      a: "The program is broken"
       b: "The program only runs after you restart the computer at least once"
       c: "The program is installed, but your user is not allowed to run it"
       d: "The program is in a folder that is not listed in `$PATH`"
@@ -62,7 +62,7 @@ questions:
     prompt: "A command is stuck and your prompt will not come back. What do you try first?"
     options:
       a: "Ctrl + C"
-      b: "Close the lid"
+      b: "Esc"
       c: "`clear`, then Enter"
       d: "Restart the computer"
     answer: a
