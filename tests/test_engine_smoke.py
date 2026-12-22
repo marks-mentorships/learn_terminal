@@ -75,6 +75,23 @@ def test_list_command(tmp_path, monkeypatch):
     assert result.exit_code == 0 and "Welcome to the terminal" in result.output
 
 
+def test_progress_from_a_second_terminal_is_kept(tmp_path, monkeypatch):
+    monkeypatch.setenv("STATE_DIR", str(tmp_path))
+    progress = tmp_path / "progress.txt"
+    progress.write_text("alias\nwelcome\n")
+    keys = iter(["p", "q"])
+
+    def answer():
+        key = next(keys)
+        if key == "p":  # the other terminal saves while this one waits
+            progress.write_text("alias\nwelcome\nverified:alias\n")
+        return key
+
+    monkeypatch.setattr("builtins.input", answer)
+    CliRunner().invoke(main.app, [])
+    assert "verified:alias" in progress.read_text()
+
+
 def test_missing_engine_says_how_to_install_it():
     run = subprocess.run([sys.executable, "-c", "import sys; sys.modules['learn_engine'] = None; import cli.main"],
                          cwd=ROOT, capture_output=True, text=True)
