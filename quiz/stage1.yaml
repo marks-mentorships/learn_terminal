@@ -81,5 +81,5 @@ questions:
       d: "Press Ctrl + A, then type the old command again from memory"
     answer: a
     explanation: |
-      Ctrl + R searches every command you ran before. Type a few letters and the newest match appears. Ctrl + L only clears the screen, and Ctrl + U clears the line you are typing.
+      Ctrl + R searches every command you ran before. Type a few letters and the newest match appears. Ctrl + L only clears the screen, and Ctrl + A only moves the cursor to the start of the line.
     related_item: shortcuts
