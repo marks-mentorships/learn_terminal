@@ -23,27 +23,12 @@ import subprocess
 from pathlib import Path
 from typing import Callable
 
-import yaml
-
-from .base import BaseVerifier, TestResult, VerifyResult
+from learn_engine import BaseVerifier, TestResult, VerifyResult, find_item_spec
 
 ROOT = Path(os.environ.get("COURSE_ROOT", Path(__file__).parent.parent))
-CURRICULUM_PATH = ROOT / "curriculum.yaml"
 SHELL_TIMEOUT = 10  # seconds
 # OSC (e.g. ESC]111ESC\ from terminal shell integration), CSI colour codes, other 2-byte escapes
 _ESCAPES = re.compile(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-?]*[ -/]*[@-~]|\x1b[@-Z\\-_]")
-
-
-def _find_item(item_path: str) -> dict | None:
-    resolved = Path(item_path).resolve()
-    with open(CURRICULUM_PATH) as f:
-        curriculum = yaml.safe_load(f)
-    for stage in curriculum.get("stages", []):
-        for item in stage.get("items", []):
-            candidate = item.get("exercise") or item.get("file")
-            if candidate and (ROOT / candidate).resolve() == resolved:
-                return item
-    return None
 
 
 def _path(p: str) -> Path:
@@ -135,7 +120,7 @@ class ShellVerifier(BaseVerifier):
     """Run the `shell_checks.rules` of the matching curriculum item."""
 
     def verify(self, exercise_path: str) -> VerifyResult:
-        item = _find_item(exercise_path)
+        item = find_item_spec(ROOT, exercise_path)
         if not item or not item.get("shell_checks"):
             return VerifyResult(exercise_path=exercise_path, syntax_ok=True,
                                 syntax_error="No shell_checks defined for this exercise in curriculum.yaml")

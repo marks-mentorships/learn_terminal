@@ -108,13 +108,12 @@ def test_escape_noise_is_stripped(fake_home, root):
     assert run({"type": "shell_output", "cmd": "echo $TL_TEST", "expect": "^hello$"}).passed
 
 
-def test_verify_dispatch_end_to_end(root, monkeypatch):
+def test_verify_dispatch_end_to_end(root):
     (root / "curriculum.yaml").write_text(
         "stages:\n- id: s\n  title: S\n  items:\n  - id: demo\n    type: exercise\n"
         "    exercise: ex/demo.html\n    verifier: shell\n    shell_checks:\n      rules:\n"
         "        - {type: path_exists, path: f.txt}\n        - {type: bogus}\n        - {type: file_mode, path: f.txt}\n"
     )
-    monkeypatch.setattr(shell, "CURRICULUM_PATH", root / "curriculum.yaml")
     (root / "ex").mkdir()
     (root / "ex" / "demo.html").write_text("")
     res = shell.ShellVerifier().verify(str(root / "ex" / "demo.html"))

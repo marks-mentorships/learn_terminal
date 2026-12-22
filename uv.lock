@@ -39,6 +39,18 @@ wheels = [
 ]
 
 [[package]]
+name = "learn-engine"
+version = "0.1.0"
+source = { git = "https://github.com/marks-mentorships/learn_engine?rev=v0.1.0#5760960443ba5c94969e73939140b7d8ca7321db" }
+dependencies = [
+    { name = "markdown" },
+    { name = "pytest" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "typer" },
+]
+
+[[package]]
 name = "markdown"
 version = "3.11.4"
 source = { registry = "https://pypi.org/simple" }
@@ -362,20 +374,18 @@ name = "terminal-learn"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "learn-engine" },
     { name = "markdown" },
     { name = "pytest" },
     { name = "pyyaml" },
-    { name = "rich" },
-    { name = "typer" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "learn-engine", git = "https://github.com/marks-mentorships/learn_engine?rev=v0.1.0" },
     { name = "markdown", specifier = ">=3.0" },
     { name = "pytest", specifier = ">=8.0" },
     { name = "pyyaml", specifier = ">=6.0" },
-    { name = "rich", specifier = ">=13.0" },
-    { name = "typer", specifier = ">=0.12" },
 ]
 
 [[package]]

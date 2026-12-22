@@ -3,6 +3,11 @@
 # Item IDs are descriptive (no numeric prefix) so reordering is just shuffling
 # lines in this file. See CLAUDE.md for the item format.
 
+requires:  # read by `terminal-learn doctor`
+  python: "3.11"
+  uv: true
+  commands: [git]
+
 stages:
   - id: stage_0_setup
     title: "Stage 0 — Setup"
