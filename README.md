@@ -118,6 +118,13 @@ terminal-learn
 
 The course remembers where you stopped.
 
+To get the newest version of the course, update it and install it again. Your progress stays.
+
+```bash
+git pull
+uv pip install -e .
+```
+
 ## How it works
 
 ![Two terminal tabs side by side. In tab 1 the course window, you press l to read the lesson, v to check, n for next. In tab 2 you do the exercise. If the check fails, fix it in tab 2 and press v again. If it passes, press n.](images/readme/readme_loop.png)
@@ -152,9 +159,15 @@ The course runs in one terminal window. **Do the exercises in a second window or
 ```bash
 terminal-learn                  # start the interactive course
 terminal-learn list             # see every item and your progress
+terminal-learn quiz             # take the quiz questions
 terminal-learn reset-progress   # start over; keeps your playground files
-terminal-learn reset            # start over AND wipe playground/ and answers/
+terminal-learn reset            # start over AND wipe playground/ and answers/; asks first
+terminal-learn doctor           # check that Python, uv and git are installed
+terminal-learn certificate      # make your certificate once every exercise passes
+terminal-learn lint             # for contributors: check the course files for mistakes
 ```
+
+`reset` asks before it deletes anything. `terminal-learn reset --yes` skips the question. An exercise you skipped does not count for the certificate until it passes. To see a sample first, run `terminal-learn certificate --preview`.
 
 `reset` never touches your home folder, your `~/.zshrc` or `~/.bashrc`, or your SSH keys.
 
@@ -171,16 +184,17 @@ terminal-learn reset            # start over AND wipe playground/ and answers/
 | 6 Tools | Homebrew (Mac) / apt (WSL) · Oh My Zsh · zoxide, eza, lazygit, lzop · terminal apps · VSCode `code` · WSL files · uv |
 | 7 Git & SSH | `git config` · `ssh-keygen` · GitHub SSH · `gh auth login` · daily `gh` commands |
 
-## Next steps
+## Next course
 
-Finished? Take the Git and GitHub course next: [learn_git_github](https://github.com/marks-mentorships/learn_git_github). After that you're ready for **learn_dbt**, **learn_airflow** or **learn_spark**.
+Finished? The next course on the path is [learn_git_github](https://github.com/marks-mentorships/learn_git_github). It teaches Git and GitHub, the tools teams use to work on the same files.
 
 Terms you forgot are in the [glossary](GLOSSARY.md).
 
 ## For contributors
 
+- The commands and keys come from [learn_engine](https://github.com/marks-mentorships/learn_engine), the engine all our courses share. This repo holds the content, the checks in `verifier/shell.py` and the settings in `cli/main.py`.
 - [CLAUDE.md](CLAUDE.md) is the authoring guide: files per item, item format, writing style.
-- Lessons and exercise pages are written in Markdown. To regenerate the HTML: `python3 build_lessons.py [file.md ...]`
+- Lessons and exercise pages are written in Markdown. To regenerate the HTML: `uv run python build_lessons.py [file.md ...]`
 - The full curriculum is in `curriculum.yaml`. Exercise checks are declared there under `shell_checks.rules`; see `verifier/shell.py`.
-- Run the tests: `pytest`
-- Lesson drawings: the source of each one is a small JS file in `drawings/src/<stage>/<lesson>/`, rendered to `images/` with rough.js. To redraw: `cd drawings && npm ci && cd .. && python3 drawings/render.py [file.js ...]`. This needs Google Chrome; set `CHROME=/path/to/chrome` if it isn't in the default Mac location.
+- Run the tests: `uv run pytest`. Check the course files: `uv run terminal-learn lint`
+- Lesson drawings: the source of each one is a small JS file in `drawings/src/<stage>/<lesson>/`, rendered to `images/` with rough.js. To redraw: `cd drawings && npm ci && cd .. && uv run python drawings/render.py [file.js ...]`. This needs Google Chrome; set `CHROME=/path/to/chrome` if it isn't in the default Mac location.

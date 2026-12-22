@@ -2,7 +2,18 @@
 
 An interactive, rustlings-style CLI course for the terminal (`terminal-learn`). It runs on **Mac** (zsh) and on **Windows through WSL** (Ubuntu, bash). Learners start from zero. The next course is [learn_git_github](https://github.com/marks-mentorships/learn_git_github).
 
-The course clone lives at `~/learn_terminal`. Learners do exercises in a second terminal tab inside `playground/<id>/`. The engine (`cli/`, `quiz/*.py`) is shared with the other courses: do not change it for one lesson.
+The CLI comes from the shared engine, [learn_engine](https://github.com/marks-mentorships/learn_engine), a git dependency pinned to a tag. This repo holds only the content, its own verifier (`verifier/shell.py`) and the settings in `cli/main.py`. Words are defined in [GLOSSARY.md](GLOSSARY.md). The course clone lives at `~/learn_terminal`. Learners do exercises in a second terminal tab inside `playground/<id>/`.
+
+## The engine
+
+Lessons, keys, quizzes, progress, `reset`, `lint`, `doctor` and `certificate` live in learn_engine, so fix or change them there, not here. `run()` in `cli/main.py` passes this course's settings; the engine README explains each one. `requires:` at the top of `curriculum.yaml` is what `doctor` checks.
+
+To move to a new engine version:
+
+1. Change the tag in `pyproject.toml`: `learn-engine @ git+https://github.com/marks-mentorships/learn_engine@v0.1.0`.
+2. Run `uv lock` and `uv sync`.
+3. Run `uv run pytest` and `uv run terminal-learn lint`.
+4. Commit `pyproject.toml` and `uv.lock` together.
 
 ## Files for one item
 
@@ -12,6 +23,7 @@ The course clone lives at `~/learn_terminal`. Learners do exercises in a second 
 | Exercise page | `exercises/stageN/<id>.md` (exercises only) |
 | Hints | `hints/stageN/<id>.md`: exactly 3 `## Hint N` sections. Hint 3 gives the commands. |
 | Seed | `seed/<id>/`: starting files, copied to `playground/<id>/` (only exercises that need files) |
+| Reference solution | `tests/solutions/<id>.sh` (exercises that can be checked offline) |
 | Quiz | `quiz/stageN.yaml` |
 | Drawings | `drawings/src/stageN/<id>/NN_name.js`, rendered to `images/stageN/<id>/NN_name.png` |
 
@@ -77,12 +89,12 @@ Read `lessons/stage7/git_config.md`, `exercises/stage7/git_config.md` and `hints
 
 ## Quizzes
 
-One file per stage, attached to one item only, or the quiz runs twice. Copy the format of `quiz/stage7.yaml`.
+One file per stage, attached to one item of the stage. Copy the format of `quiz/stage7.yaml`.
 
 - `multiple_choice` with four options `a` to `d`, an `explanation`, and a `related_item` that names an item id.
 - The correct option is not the longest one. Spread correct answers across `a`, `b`, `c` and `d`.
 - Wrong options must be clearly wrong, not just less common ways that also work.
-- Do not refer to an option by its letter in an explanation.
+- The engine shuffles the options each learner sees. In an `explanation`, write "option b" for the option with key `b`; the engine changes it to the letter shown. Never write "(b)", "the first option" or "all of the above".
 
 ## Drawings
 
@@ -98,5 +110,13 @@ Open every PNG and check that no text is cut off or overlaps. Link it as `![what
 ## Tests
 
 ```bash
-uv run pytest
+uv run pytest                                              # everything
+uv run pytest tests/test_engine_smoke.py -k "grep or alias"
+uv run terminal-learn lint                                 # curriculum.yaml, files and quizzes agree
 ```
+
+`tests/test_engine_smoke.py` loads the course through learn_engine. For each offline exercise it checks three things: the checks fail on the fresh seed, `tests/solutions/<id>.sh` exits 0, and the checks then pass. It uses a temp course folder, a temp HOME and bash, so your own rc file, Git config and SSH keys are never touched. Exercises that need GitHub or an installed app are in its `LIVE` list with the reason, and are skipped.
+
+A solution script runs from the course root. Get the answer from the seeded files, as a learner would; do not write the expected value into the script. For the rc file, use `"$HOME/.$(basename "$SHELL")rc"`.
+
+CI (`.github/workflows/ci.yml`) runs all of `tests/` and the lint.
