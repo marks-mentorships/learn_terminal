@@ -6,10 +6,10 @@ questions:
     prompt: "`echo $SHELL` prints `/bin/zsh`. Which file holds your personal shell settings?"
     options:
       a: "`~/.bashrc`"
-      b: "`~/.zshrc`"
-      c: "`~/shell.txt`"
-      d: "`/etc/zsh`"
-    answer: b
+      b: "`~/.gitconfig`"
+      c: "`~/.zshrc`"
+      d: "`/etc/shells`"
+    answer: c
     explanation: |
       zsh (Mac) reads `~/.zshrc` and bash (WSL) reads `~/.bashrc`. A shell does not read the other one's file, so editing the wrong file does nothing.
     related_item: rc_file
@@ -19,11 +19,11 @@ questions:
     type: multiple_choice
     prompt: "What is the difference between `>` and `>>` when you run `echo 'line' > ~/.zshrc`?"
     options:
-      a: "No difference"
-      b: "`>` replaces the whole file. `>>` adds to the end"
-      c: "`>>` replaces the whole file. `>` adds to the end"
-      d: "`>` only works on Linux"
-    answer: b
+      a: "There is no difference: both of them add the line to the end of the file"
+      b: "`>>` replaces the whole file. `>` adds the line to the end of the file"
+      c: "`>` adds the line to the start of the file. `>>` adds it to the end"
+      d: "`>` replaces the whole file. `>>` adds to the end"
+    answer: d
     explanation: |
       One arrow overwrites, two arrows append. Using `>` on your rc file erases it. That is why the first step is always `cp ~/.zshrc ~/.zshrc.bak`.
     related_item: rc_file
@@ -33,11 +33,11 @@ questions:
     type: multiple_choice
     prompt: "You add `alias tl='ls -la'` to your rc file. In the window that is already open, `tl` says `command not found`. What now?"
     options:
-      a: "Run `source ~/.zshrc` (Mac) or `source ~/.bashrc` (WSL), or open a new window"
-      b: "Reinstall the terminal"
-      c: "Add the line a second time"
-      d: "Run `chmod +x ~/.zshrc`"
-    answer: a
+      a: "Run `chmod +x ~/.zshrc` (Mac) or `chmod +x ~/.bashrc` (WSL), so the shell can run it"
+      b: "Run `source ~/.zshrc` (Mac) or `source ~/.bashrc` (WSL), or open a new window"
+      c: "Add the same `alias` line a second time, so that the open window notices the change"
+      d: "Run `cat ~/.zshrc` (Mac) or `cat ~/.bashrc` (WSL), so the open window reads the file"
+    answer: b
     explanation: |
       A shell reads its rc file once, when the window opens. `source FILE` makes the current window read it again right now.
     related_item: source
@@ -47,23 +47,25 @@ questions:
     type: multiple_choice
     prompt: "Which line adds `$HOME/tl-bin` to the front of PATH without breaking anything?"
     options:
-      a: "`export PATH=\"$HOME/tl-bin\"`"
-      b: "`export PATH=\"$HOME/tl-bin:$PATH\"`"
-      c: "`PATH = $HOME/tl-bin`"
-      d: "`export $PATH=\"$HOME/tl-bin\"`"
-    answer: b
+      a: "`export PATH=\"$HOME/tl-bin:$PATH\"`"
+      b: "`export PATH=\"$HOME/tl-bin\"`"
+      c: "`PATH = \"$HOME/tl-bin:$PATH\"`"
+      d: "`export $PATH=\"$HOME/tl-bin:$PATH\"`"
+    answer: a
     explanation: |
-      Keep the old value with `:$PATH` at the end. Option a throws away the whole old list, so even `ls` stops working. Option c has spaces around `=`, and option d has a `$` where the name is being set.
+      Keep the old value with `:$PATH` at the end. Setting PATH to only `$HOME/tl-bin` throws away the whole old list, so even `ls` stops working. Spaces around `=` break the command, and so does a `$` in front of the name being set.
     related_item: path_add
 
   - id: stage5_05
     difficulty: medium
     type: multiple_choice
-    prompt: "A variable set with `NAME=Sam` (no `export`) can be read by programs you start from that shell."
+    prompt: "You set a variable with `NAME=Sam` (no `export`). Can a program you start from that shell read it?"
     options:
-      a: "True"
-      b: "False"
-    answer: b
+      a: "Yes, every program that you start from that shell can read it"
+      b: "Yes, but only programs that are started from your home folder"
+      c: "No, and no window can read it until you restart the computer"
+      d: "No, only the shell itself can read it"
+    answer: d
     explanation: |
       Without `export`, the variable is private to the shell. `export NAME=Sam` makes it an environment variable, which child programs inherit.
     related_item: export_env

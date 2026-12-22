@@ -4,7 +4,7 @@
 
 An interactive, rustlings-style course for learning the terminal. It starts at `cd` and `ls` and works up to aliases, PATH, Homebrew or apt, Git and SSH keys. It works on **Mac** (zsh) and on **Windows through WSL** (Ubuntu, bash).
 
-This is the course to take before [learn_dbt](https://github.com/MarkPhamm/learn_dbt), learn_airflow and learn_spark. Those courses expect you to be comfortable in a terminal.
+This is the course to take before learn_dbt, learn_airflow and learn_spark. Those courses expect you to be comfortable in a terminal.
 
 ## What you'll be able to do
 
@@ -48,7 +48,7 @@ Then **close Terminal and open it again** so it can find `uv`.
 
 ```bash
 cd ~
-git clone https://github.com/MarkPhamm/learn_terminal.git
+git clone https://github.com/marks-mentorships/learn_terminal.git
 cd learn_terminal
 uv venv
 source .venv/bin/activate
@@ -91,7 +91,7 @@ Then **close Ubuntu and open it again** so it can find `uv`.
 
 ```bash
 cd ~
-git clone https://github.com/MarkPhamm/learn_terminal.git
+git clone https://github.com/marks-mentorships/learn_terminal.git
 cd learn_terminal
 uv venv
 source .venv/bin/activate
@@ -173,10 +173,13 @@ terminal-learn reset            # start over AND wipe playground/ and answers/
 
 ## Next steps
 
-Finished? You're ready for **learn_dbt**, **learn_airflow** or **learn_spark**.
+Finished? Take the Git and GitHub course next: [learn_git_github](https://github.com/marks-mentorships/learn_git_github). After that you're ready for **learn_dbt**, **learn_airflow** or **learn_spark**.
+
+Terms you forgot are in the [glossary](GLOSSARY.md).
 
 ## For contributors
 
+- [CLAUDE.md](CLAUDE.md) is the authoring guide: files per item, item format, writing style.
 - Lessons and exercise pages are written in Markdown. To regenerate the HTML: `python3 build_lessons.py [file.md ...]`
 - The full curriculum is in `curriculum.yaml`. Exercise checks are declared there under `shell_checks.rules`; see `verifier/shell.py`.
 - Run the tests: `pytest`

@@ -5,10 +5,10 @@ questions:
     type: multiple_choice
     prompt: "You run `./deploy.sh` and see `permission denied`. What is the most likely fix?"
     options:
-      a: "Run it with `sudo` every time"
+      a: "Run it again with `sudo ./deploy.sh`"
       b: "`chmod +x deploy.sh`"
-      c: "`chmod 000 deploy.sh`"
-      d: "Delete the file and download it again"
+      c: "`chmod 644 deploy.sh`"
+      d: "Rename it to `deploy.command`"
     answer: b
     explanation: |
       A new file is not allowed to run. `chmod +x` switches on the execute permission (the `x` you see in `ls -l`). On Mac you see `zsh: permission denied: ./deploy.sh`, on WSL `bash: ./deploy.sh: Permission denied`.
@@ -19,13 +19,13 @@ questions:
     type: multiple_choice
     prompt: "What does the mode `755` mean?"
     options:
-      a: "Owner can read, write and run. Everyone else can read and run"
-      b: "Everyone can read, write and run"
-      c: "Owner can only read. Everyone else can do nothing"
-      d: "The file is 755 bytes large"
-    answer: a
+      a: "Everyone can read, write and run the file, including other users"
+      b: "Owner can read and run. Everyone else can read, write and run"
+      c: "Owner can read, write and run. Everyone else can read and run"
+      d: "The file takes up 755 bytes of space on the disk of the computer"
+    answer: c
     explanation: |
-      Each digit is one group: owner, group, others. Read = 4, write = 2, execute = 1. So 7 = 4+2+1 (everything) and 5 = 4+1 (read and run). `chmod 777` would be option b, which is almost never a good idea.
+      Each digit is one group: owner, group, others. Read = 4, write = 2, execute = 1. So 7 = 4+2+1 (everything) and 5 = 4+1 (read and run). `chmod 777` lets everyone read, write and run, which is almost never a good idea.
     related_item: chmod_run_script
 
   - id: stage4_03
@@ -33,11 +33,11 @@ questions:
     type: multiple_choice
     prompt: "Your script is in the current folder. Why does `script.sh` give `command not found`, while `./script.sh` works?"
     options:
-      a: "`script.sh` has the wrong permissions"
-      b: "Without `./`, the shell only searches the folders in `$PATH`, and the current folder is not one of them"
-      c: "The `./` makes the script run faster"
-      d: "`.sh` files can only run with `./`, by law"
-    answer: b
+      a: "Without `./`, the shell only searches the folders in `$PATH`, and the current folder is not one of them"
+      b: "`script.sh` does not have permission to run until you put `./` in front of its name"
+      c: "The `./` tells the shell to ask for admin rights, which every script needs before it runs"
+      d: "The `./` tells the shell which language the script is written in, so that it can pick the right program to run it"
+    answer: a
     explanation: |
       The shell looks for a bare command name in the folders listed in `$PATH`. `./script.sh` gives an exact location: "this folder, this file".
     related_item: which_path
@@ -47,11 +47,11 @@ questions:
     type: multiple_choice
     prompt: "`command not found` for a program you know you installed most likely means..."
     options:
-      a: "The program is broken"
-      b: "The program is in a folder that is not listed in `$PATH`"
-      c: "Your keyboard is in the wrong language"
-      d: "The computer is out of memory"
-    answer: b
+      a: "The program is broken and has to be downloaded and installed again"
+      b: "The program only runs after you restart the computer at least once"
+      c: "The program is installed, but your user is not allowed to run it"
+      d: "The program is in a folder that is not listed in `$PATH`"
+    answer: d
     explanation: |
       The shell searched every folder in `$PATH` and found nothing with that name. `which NAME` or `echo $PATH` helps you find out where it lives and whether that folder is on the list.
     related_item: which_path
@@ -61,11 +61,11 @@ questions:
     type: multiple_choice
     prompt: "A command is stuck and your prompt will not come back. What do you try first?"
     options:
-      a: "Cmd + C on Mac, Alt + F4 on Windows"
-      b: "Ctrl + C"
-      c: "Restart the computer"
-      d: "`kill -9` on a random PID"
-    answer: b
+      a: "Ctrl + C"
+      b: "Close the lid"
+      c: "`clear`, then Enter"
+      d: "Restart the computer"
+    answer: a
     explanation: |
       Ctrl + C (Control, not Cmd, on a Mac) asks the running command to stop. If that fails, open a second window, find the PID with `pgrep NAME` or `ps aux | grep NAME`, and `kill PID`. Use `kill -9` only when a plain `kill` fails.
     related_item: processes

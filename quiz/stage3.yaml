@@ -5,11 +5,11 @@ questions:
     type: multiple_choice
     prompt: "You want to see only the lines of `app.log` that contain `FAILED`. Which command?"
     options:
-      a: "find FAILED app.log"
-      b: "grep FAILED app.log"
-      c: "cat FAILED app.log"
-      d: "sort FAILED app.log"
-    answer: b
+      a: "`find FAILED app.log`"
+      b: "`cat FAILED app.log`"
+      c: "`sort -u FAILED app.log`"
+      d: "`grep FAILED app.log`"
+    answer: d
     explanation: |
       `grep WORD FILE` prints the lines of a file that contain WORD. `find` looks for file names, not text inside files.
     related_item: grep
@@ -19,11 +19,11 @@ questions:
     type: multiple_choice
     prompt: "What does `grep -c error app.log` print?"
     options:
-      a: "Every line that contains `error`"
-      b: "The number of lines that contain `error`"
+      a: "The number of lines that contain `error`"
+      b: "Every line that contains `error`, with its line number"
       c: "The number of lines that do NOT contain `error`"
-      d: "Only the first match"
-    answer: b
+      d: "Only the first line in the file that contains `error`"
+    answer: a
     explanation: |
       `-c` means count. It prints one number instead of the lines. To invert the match (lines that do not contain the word) you would use `-v`.
     related_item: grep
@@ -33,11 +33,11 @@ questions:
     type: multiple_choice
     prompt: "Which command lists every file that ends in `.csv` in the current folder and all folders inside it?"
     options:
-      a: "grep -r .csv ."
-      b: "ls *.csv"
-      c: "find . -name \"*.csv\""
-      d: "find *.csv"
-    answer: c
+      a: "`grep -r \".csv\" .`"
+      b: "`find . -name \"*.csv\"`"
+      c: "`ls -a *.csv`"
+      d: "`find *.csv -type d -print`"
+    answer: b
     explanation: |
       `find WHERE -name "PATTERN"` searches by file name, and it goes into sub-folders. Keep the quotes so the shell passes the `*` to `find`. `grep -r` would search inside the files, and `ls *.csv` only looks in the current folder.
     related_item: find
@@ -45,11 +45,13 @@ questions:
   - id: stage3_04
     difficulty: medium
     type: multiple_choice
-    prompt: "`find . -name \"*.tmp\" -delete` moves the matching files to the trash so you can get them back."
+    prompt: "What happens to the files when you run `find . -name \"*.tmp\" -delete`?"
     options:
-      a: "True"
-      b: "False"
-    answer: b
+      a: "They move to the Trash, and you can restore them from there"
+      b: "They get a `.bak` ending, and the originals are then hidden"
+      c: "They are deleted for good, with no undo"
+      d: "They are only listed, until you confirm each one with `y`"
+    answer: c
     explanation: |
       `-delete` removes files permanently. There is no trash and no undo. Run the command without `-delete` first to see what would be removed.
     related_item: find
@@ -59,11 +61,11 @@ questions:
     type: multiple_choice
     prompt: "You run `cut -d, -f3 orders.csv | uniq -c` and the same country shows up on several different lines. What is the fix?"
     options:
-      a: "Use `uniq -d` instead"
-      b: "Add `sort` before `uniq`, because `uniq` only merges duplicates that are next to each other"
-      c: "Add `wc -l` at the end"
-      d: "Use `cut -f3` without `-d,`"
-    answer: b
+      a: "Use `uniq -d` instead of `uniq -c`, so repeated names are merged"
+      b: "Add `| wc -l` at the end, so the counts for each country are added"
+      c: "Remove `-d,` from `cut`, so it splits on tabs instead and can find the country column inside the file"
+      d: "Add `sort` before `uniq`, because `uniq` only merges duplicates that are next to each other"
+    answer: d
     explanation: |
       `uniq` only collapses neighbouring duplicate lines, so you nearly always write `sort | uniq`. `sort | uniq -c | sort -rn` is the classic way to count and rank values.
     related_item: pipes

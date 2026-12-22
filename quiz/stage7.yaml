@@ -6,10 +6,10 @@ questions:
     prompt: "Which file is your SSH public key?"
     options:
       a: "`~/.ssh/id_ed25519`"
-      b: "`~/.ssh/id_ed25519.pub`"
-      c: "`~/.ssh/config`"
-      d: "`~/.gitconfig`"
-    answer: b
+      b: "`~/.ssh/known_hosts`"
+      c: "`~/.ssh/authorized_keys`"
+      d: "`~/.ssh/id_ed25519.pub`"
+    answer: d
     explanation: |
       `ssh-keygen` makes a pair. The `.pub` file is the public key (the padlock) and is the one you give to GitHub. The file without `.pub` is the private key and must never be shared.
     related_item: ssh_keygen
@@ -17,10 +17,12 @@ questions:
   - id: stage7_02
     difficulty: easy
     type: multiple_choice
-    prompt: "You can safely paste your private key (`id_ed25519`, no `.pub`) into a GitHub issue to ask for help."
+    prompt: "You want help with SSH in a GitHub issue. Which key file is safe to paste there?"
     options:
-      a: "True"
-      b: "False"
+      a: "The private key, `id_ed25519`, so that helpers can test your setup"
+      b: "Only the public key, `id_ed25519.pub`"
+      c: "Both files, `id_ed25519` and `id_ed25519.pub`, so nothing is missing"
+      d: "Neither file needs care, because GitHub hides keys that you paste"
     answer: b
     explanation: |
       Anyone with your private key can act as you on GitHub. Only the `.pub` file is safe to share. If a private key leaks, remove the matching key on GitHub and make a new pair.
@@ -31,11 +33,11 @@ questions:
     type: multiple_choice
     prompt: "`ssh -T git@github.com` prints `Hi sam! You've successfully authenticated, but GitHub does not provide shell access.` and then the command exits with code 1. What does that mean?"
     options:
-      a: "It failed, redo the key setup"
-      b: "It worked. GitHub does not give shell access, so exit code 1 is expected"
-      c: "Your key is expired"
-      d: "You need `sudo`"
-    answer: b
+      a: "It worked. GitHub does not give shell access, so exit code 1 is expected"
+      b: "It failed: any exit code other than 0 means you must delete the key and do the whole setup again"
+      c: "Your key has expired, so you have to make a new pair and add it again"
+      d: "It half worked: you need to run it again with `sudo` to get shell access"
+    answer: a
     explanation: |
       The message `successfully authenticated` is the success signal. `-T` skips opening a shell, and GitHub never gives one, so the command ends with exit code 1.
     related_item: github_ssh
@@ -45,10 +47,10 @@ questions:
     type: multiple_choice
     prompt: "Which command sets your Git name for every project on this computer?"
     options:
-      a: "`git name \"Sam\"`"
+      a: "`git name --global \"Sam\"`"
       b: "`git config user.name \"Sam\"`"
       c: "`git config --global user.name \"Sam\"`"
-      d: "`git set --all name=Sam`"
+      d: "`git set --global --all user.name \"Sam\"`"
     answer: c
     explanation: |
       `--global` writes to `~/.gitconfig`, so the setting applies everywhere. Without it, Git only changes the current project. Check with `git config --global user.name`.
@@ -59,10 +61,10 @@ questions:
     type: multiple_choice
     prompt: "Which command logs the GitHub CLI in to your account?"
     options:
-      a: "`gh login`"
+      a: "`gh login --github`"
       b: "`gh auth login`"
       c: "`git auth login`"
-      d: "`ssh gh`"
+      d: "`ssh -T git@github.com`"
     answer: b
     explanation: |
       `gh auth login` starts the guided login. Check it afterwards with `gh auth status`.
@@ -74,10 +76,10 @@ questions:
     prompt: "You pushed the branch `add-list` and want GitHub to show a pull request for it. You are on that branch in your repo folder. Which command does it?"
     options:
       a: "`gh repo create`"
-      b: "`gh pr list`"
-      c: "`gh pr create`"
-      d: "`gh browse --settings`"
-    answer: c
+      b: "`gh pr list --head add-list`"
+      c: "`gh browse --settings`"
+      d: "`gh pr create`"
+    answer: d
     explanation: |
       `gh pr create` opens a pull request from the branch you are on. Add `--fill` to take the title and body from your commits. `gh pr list` only shows PRs that already exist.
     related_item: gh_daily
@@ -87,11 +89,11 @@ questions:
     type: multiple_choice
     prompt: "`gh pr list` prints `failed to run git: fatal: not a git repository`. What is the usual fix?"
     options:
-      a: "Run `gh auth login` again"
-      b: "`cd` into a repo folder, or add `--repo OWNER/REPO`"
-      c: "Use `sudo gh pr list`"
-      d: "Delete `~/.ssh`"
-    answer: b
+      a: "`cd` into a repo folder, or add `--repo OWNER/REPO`"
+      b: "Run `gh auth login` again, because your login to GitHub has expired"
+      c: "Run `sudo gh pr list`, because `gh` needs admin rights to read a repo"
+      d: "Delete `~/.ssh` and make a new key, because GitHub rejected the old one"
+    answer: a
     explanation: |
       `gh pr list` needs to know which repo to ask about. Inside a repo folder it finds out by itself. Elsewhere, name it with `--repo OWNER/REPO`.
     related_item: gh_daily

@@ -6,10 +6,10 @@ questions:
     prompt: "You want to create `app/src/utils` but neither `app` nor `src` exist. Which command works?"
     options:
       a: "`mkdir app/src/utils`"
-      b: "`touch app/src/utils`"
-      c: "`mkdir -p app/src/utils`"
-      d: "`cp app/src/utils`"
-    answer: c
+      b: "`mkdir -p app/src/utils`"
+      c: "`touch -p app/src/utils`"
+      d: "`cp -r app/src/utils ./app`"
+    answer: b
     explanation: |
       `mkdir` alone fails if a parent folder is missing. `-p` creates every missing folder along the path. `touch` makes files, not folders.
     related_item: mkdir_touch
@@ -19,10 +19,10 @@ questions:
     type: multiple_choice
     prompt: "What does `mv notes.txt old_notes.txt` do when `old_notes.txt` does not exist?"
     options:
-      a: "Copies the file"
-      b: "Gives an error"
+      a: "Copies `notes.txt` and keeps both of the files"
+      b: "Stops with an error because the new file is missing"
       c: "Renames `notes.txt` to `old_notes.txt`"
-      d: "Deletes `notes.txt`"
+      d: "Deletes `notes.txt` and leaves an empty new file"
     answer: c
     explanation: |
       `mv` moves a file. Moving it to a new name in the same folder is how you rename. The original name is gone afterwards.
@@ -33,11 +33,11 @@ questions:
     type: multiple_choice
     prompt: "Which is true about `rm file.txt`?"
     options:
-      a: "The file goes to the Trash and can be restored"
-      b: "The file is deleted for good, there is no undo"
-      c: "It asks for confirmation every time"
-      d: "It only deletes empty files"
-    answer: b
+      a: "The file moves to the Trash, where you can restore it"
+      b: "The terminal always asks you to confirm before it deletes"
+      c: "The file is only deleted if it is already empty of text"
+      d: "The file is deleted for good, there is no undo"
+    answer: d
     explanation: |
       The terminal has no Trash. `rm` deletes immediately. Use `ls` first to check, and `rm -i` to be asked before each delete.
     related_item: cp_mv_rm
@@ -47,11 +47,11 @@ questions:
     type: multiple_choice
     prompt: "A log file has 50,000 lines and you only need the last 5. Which command?"
     options:
-      a: "`cat -n 5 app.log`"
-      b: "`head -n 5 app.log`"
-      c: "`tail -n 5 app.log`"
-      d: "`less 5 app.log`"
-    answer: c
+      a: "`tail -n 5 app.log`"
+      b: "`cat -n app.log | head -n 5`"
+      c: "`head -n 5 app.log`"
+      d: "`less -n 5 app.log`"
+    answer: a
     explanation: |
       `tail -n 5` prints the last 5 lines. `head` prints the first lines. `cat` would print all 50,000, and `less` is a viewer for scrolling the whole file.
     related_item: read_files
@@ -61,11 +61,11 @@ questions:
     type: multiple_choice
     prompt: "`diary.txt` has two lines. You run `echo \"Wednesday\" > diary.txt`. What does the file contain now?"
     options:
-      a: "The two old lines plus Wednesday"
-      b: "Only `Wednesday`: `>` replaces the whole file"
-      c: "Only the two old lines: nothing changed"
-      d: "An error, because the file already exists"
-    answer: b
+      a: "The two old lines and then `Wednesday` on a new line"
+      b: "The two old lines only, because nothing was changed"
+      c: "Only `Wednesday`: `>` replaces the whole file"
+      d: "`Wednesday` on the first line, then the two old lines"
+    answer: c
     explanation: |
       `>` replaces everything in the file. To keep the old lines and add a new one, use `>>` (append).
     related_item: redirection

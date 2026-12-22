@@ -6,9 +6,9 @@ questions:
     prompt: "Which of these is an absolute path?"
     options:
       a: "`documents/notes.txt`"
-      b: "`../notes.txt`"
+      b: "`../../../documents/notes.txt`"
       c: "`/home/sam/documents/notes.txt`"
-      d: "`./notes.txt`"
+      d: "`./home/sam/documents/notes.txt`"
     answer: c
     explanation: |
       An absolute path starts at the root `/` (or at `~`, your home folder). It works from anywhere. The others are relative: they depend on the folder you are in.
@@ -19,11 +19,11 @@ questions:
     type: multiple_choice
     prompt: "You are in `/home/sam/projects/docs`. You run `cd ../..`. Where are you now?"
     options:
-      a: "`/home/sam/projects/docs`"
-      b: "`/home/sam/projects`"
-      c: "`/home/sam`"
+      a: "`/home/sam`"
+      b: "`/home/sam/projects/docs`"
+      c: "`/home/sam/projects`"
       d: "`/home`"
-    answer: c
+    answer: a
     explanation: |
       Each `..` means "one folder up". Two of them take you from `docs` up to `projects`, then up to `sam`.
     related_item: paths
@@ -33,9 +33,9 @@ questions:
     type: multiple_choice
     prompt: "What does `~` mean in a path?"
     options:
-      a: "The current folder"
-      b: "The parent folder"
-      c: "The top of the computer"
+      a: "The folder you are in now"
+      b: "The folder one level above"
+      c: "The top folder of the computer"
       d: "Your home folder"
     answer: d
     explanation: |
@@ -47,11 +47,11 @@ questions:
     type: multiple_choice
     prompt: "`ls` shows an empty folder, but you think there are files. What should you try?"
     options:
-      a: "`ls -la`"
-      b: "`cd ..`"
-      c: "`ls -x`"
-      d: "Restart the terminal"
-    answer: a
+      a: "`cd ..` and then `ls`"
+      b: "`ls -la`"
+      c: "`ls -l` for a long list"
+      d: "`clear` and then `ls`"
+    answer: b
     explanation: |
       Names starting with a dot are hidden from plain `ls`. `ls -a` shows all of them, and `ls -la` shows all of them in a long list.
     related_item: hidden_files
@@ -61,11 +61,11 @@ questions:
     type: multiple_choice
     prompt: "You are lost in an unfamiliar folder. Which pair of commands tells you where you are and what is here?"
     options:
-      a: "`cd` and `cat`"
-      b: "`pwd` and `ls -la`"
-      c: "`ls` and `cd ..`"
-      d: "`pwd` and `cd ~`"
-    answer: b
+      a: "`cd` and `cat *`"
+      b: "`whoami` and `ls -la ~`"
+      c: "`pwd` and `cd ~`"
+      d: "`pwd` and `ls -la`"
+    answer: d
     explanation: |
       `pwd` prints your current folder. `ls -la` lists everything in it, including hidden files. They are the first two commands to run whenever you are unsure.
     related_item: find_the_secret
@@ -75,11 +75,11 @@ questions:
     type: multiple_choice
     prompt: "You ran a long `ssh` command yesterday. What is the fastest way to run it again?"
     options:
-      a: "Type it again from memory"
-      b: "Press Ctrl + R, type `ssh`, then press Enter"
-      c: "Press Ctrl + L"
-      d: "Press Ctrl + U"
-    answer: b
+      a: "Press Ctrl + R, type `ssh`, then press Enter"
+      b: "Type the whole command again from memory"
+      c: "Press Ctrl + L, type `ssh`, then press Enter"
+      d: "Press Ctrl + A, then type the old command again from memory"
+    answer: a
     explanation: |
       Ctrl + R searches every command you ran before. Type a few letters and the newest match appears. Ctrl + L only clears the screen, and Ctrl + U clears the line you are typing.
     related_item: shortcuts

@@ -226,4 +226,8 @@ https://github.com/your-name/my-notes
 - **`gh repo create` says the folder is not a Git repo.** Run `git init` and make a first commit.
 - **A name that already exists.** Repo names must be unique in your account. Pick another one.
 
+## Next course
+
+You finished Learn Terminal. Take [learn_git_github](https://github.com/marks-mentorships/learn_git_github) next.
+
 This lesson has no exercise. Press `n` to continue.

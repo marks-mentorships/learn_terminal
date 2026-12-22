@@ -61,4 +61,4 @@ It should say `Logged in to github.com`.
 
 ## After you pass
 
-You finished the course. Press `n` to see where to go next: learn_dbt, learn_airflow or learn_spark.
+One lesson is left: the daily `gh` commands. Press `n`.

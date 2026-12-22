@@ -5,11 +5,11 @@ questions:
     type: multiple_choice
     prompt: "What is the difference between a terminal and a shell?"
     options:
-      a: "They are two names for the same thing"
-      b: "The terminal is the window; the shell is the program inside it that reads and runs your commands"
-      c: "The shell is the window; the terminal is the program that runs commands"
-      d: "The terminal is for Mac and the shell is for Windows"
-    answer: b
+      a: "The terminal is the window; the shell is the program inside it that reads and runs your commands"
+      b: "The terminal and the shell are two names for one program that shows the window and also runs your commands"
+      c: "The shell is the window you open; the terminal is the program inside it that reads and runs your commands"
+      d: "The terminal is the program that Mac computers use; the shell is the one that Windows computers use instead"
+    answer: a
     explanation: |
       The terminal is the app that gives you a text window. The shell (zsh on Mac, bash in Ubuntu on WSL) is the program inside that window that understands your commands.
     related_item: welcome
@@ -19,11 +19,11 @@ questions:
     type: multiple_choice
     prompt: "Which shell does a current Mac use by default, and which does Ubuntu on WSL use?"
     options:
-      a: "Mac: bash. WSL: zsh"
-      b: "Mac: zsh. WSL: bash"
-      c: "Both use zsh"
-      d: "Both use PowerShell"
-    answer: b
+      a: "Mac: bash. WSL: zsh, the newer shell"
+      b: "Both use zsh, so commands never differ"
+      c: "Mac: zsh. WSL: bash"
+      d: "Mac: zsh. WSL: PowerShell, as on Windows"
+    answer: c
     explanation: |
       Macs have used zsh as the default since 2019. Ubuntu (the Linux you install with `wsl --install`) uses bash. They are close cousins, and almost every command in this course works in both.
     related_item: welcome
@@ -33,11 +33,11 @@ questions:
     type: multiple_choice
     prompt: "In a lesson you see `$ ls -la`. What do you type?"
     options:
-      a: "`$ ls -la`"
-      b: "`ls -la`, without the `$`"
-      c: "`$ls -la`"
-      d: "`ls` only"
-    answer: b
+      a: "`$ ls -la`, with the `$` and the space"
+      b: "`$ls -la`, with no space after the `$`"
+      c: "`ls`, then press Enter, then `-la`"
+      d: "`ls -la`, without the `$`"
+    answer: d
     explanation: |
       The `$` (or `%` in zsh) is the prompt. The terminal shows it for you. Only type what comes after it, then press Enter.
     related_item: welcome
@@ -49,8 +49,8 @@ questions:
     options:
       a: "Cmd + C on Mac, Ctrl + Shift + C on Windows Terminal"
       b: "Ctrl + C on both Mac and Windows Terminal"
-      c: "Ctrl + V on both"
-      d: "Esc on both"
+      c: "Cmd + Q on Mac, Ctrl + V on Windows Terminal"
+      d: "Esc on both Mac and Windows Terminal"
     answer: b
     explanation: |
       Ctrl + C means "stop" on both platforms. On a Mac, copying text uses Cmd + C, so there is no clash. In Windows Terminal, copying uses Ctrl + Shift + C so that Ctrl + C can still stop programs.

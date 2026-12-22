@@ -5,11 +5,11 @@ questions:
     type: multiple_choice
     prompt: "You just installed Homebrew, but `brew` says `command not found`. What most likely went wrong?"
     options:
-      a: "Homebrew only works as admin, so you need `sudo brew`"
-      b: "`/opt/homebrew/bin` is not on your PATH yet. Add the `brew shellenv` line to `~/.zprofile` and open a new tab"
-      c: "You need to restart your Mac"
-      d: "`brew` is only available in Terminal.app, not iTerm2"
-    answer: b
+      a: "Homebrew only works as admin, so every command has to start with `sudo brew`"
+      b: "Homebrew does not work until you restart your Mac at least once after installing"
+      c: "`/opt/homebrew/bin` is not on your PATH yet. Add the `brew shellenv` line to `~/.zprofile` and open a new tab"
+      d: "Homebrew only works inside Terminal.app, so other terminal apps, such as iTerm2 or VS Code, cannot find the `brew` command"
+    answer: c
     explanation: |
       On Apple chip Macs Homebrew installs into `/opt/homebrew`, which is not on the default PATH. The installer prints a `brew shellenv` line that adds it. Homebrew refuses to run with `sudo` on purpose.
     related_item: homebrew
@@ -19,11 +19,11 @@ questions:
     type: multiple_choice
     prompt: "On Ubuntu, `sudo apt install tree` says `Unable to locate package tree`. What do you try first?"
     options:
-      a: "`sudo apt update`, then install again"
-      b: "`sudo apt remove tree`"
-      c: "`brew install tree`"
-      d: "Reinstall Windows"
-    answer: a
+      a: "`sudo apt remove tree`, then install again"
+      b: "`sudo apt update`, then install again"
+      c: "`brew install tree`, because apt is too old"
+      d: "`sudo apt upgrade tree`, then install again"
+    answer: b
     explanation: |
       `apt update` refreshes the list of packages apt knows about. Until then, a fresh Ubuntu may not know where to find `tree`.
     related_item: apt
@@ -33,11 +33,11 @@ questions:
     type: multiple_choice
     prompt: "In WSL, where should you keep your projects for the best speed?"
     options:
-      a: "`/mnt/c/Users/you/Documents`"
-      b: "`~/projects` inside Ubuntu"
-      c: "On the Windows Desktop"
-      d: "It makes no difference"
-    answer: b
+      a: "`/mnt/c/Users/you/Documents`, so Windows apps can open them"
+      b: "`/mnt/c/Users/you/Desktop`, where they are easy to find"
+      c: "Any folder, because all folders in WSL are equally fast"
+      d: "`~/projects` inside Ubuntu"
+    answer: d
     explanation: |
       Files under `/mnt/c` live on the Windows file system. Reading them from Ubuntu is much slower, which hurts Git and Python tools that touch thousands of small files. Your Ubuntu home folder (`~`) is fast.
     related_item: wsl_filesystem
@@ -45,11 +45,13 @@ questions:
   - id: stage6_04
     difficulty: medium
     type: multiple_choice
-    prompt: "It is safe to paste a `curl ... | sh` install command from any blog or chat message, as long as it looks short."
+    prompt: "Is it safe to paste a short `curl ... | sh` install command from a blog or chat message?"
     options:
-      a: "True"
-      b: "False"
-    answer: b
+      a: "No, only use one from the tool's official website"
+      b: "Yes, if the command is short, because short commands cannot do much damage"
+      c: "Yes, if the URL starts with `https`, because that means the script was checked"
+      d: "Yes, if you leave out `sudo`, because then the script cannot touch your files"
+    answer: a
     explanation: |
       `curl ... | sh` runs a script from the internet with your permissions without you reading it. Only use it with the URL on the tool's official website, such as brew.sh or docs.astral.sh/uv.
     related_item: uv_python
@@ -59,10 +61,10 @@ questions:
     type: multiple_choice
     prompt: "Which command shows that uv is installed?"
     options:
-      a: "uv install"
-      b: "uv --version"
-      c: "which python"
-      d: "uv python list"
+      a: "`uv install --check`"
+      b: "`uv --version`"
+      c: "`ls uv`"
+      d: "`echo uv`"
     answer: b
     explanation: |
       `uv --version` prints something like `uv 0.9.5`. If you get `command not found`, open a new tab so your PATH is reloaded.
@@ -73,11 +75,11 @@ questions:
     type: multiple_choice
     prompt: "You set up zoxide with `--cmd cd`. You are in `~/work/dbt` and type `cd airflow`. There is no `airflow` folder here, but you often work in `~/work/airflow`. What happens?"
     options:
-      a: "`cd: no such file or directory`"
-      b: "zoxide jumps to `~/work/airflow`"
-      c: "zoxide creates a new `airflow` folder"
-      d: "zoxide searches the whole disk, which takes minutes"
-    answer: b
+      a: "It prints `cd: no such file or directory` and stays put"
+      b: "zoxide creates a new `airflow` folder inside `~/work/dbt`"
+      c: "zoxide jumps to `~/work/airflow`"
+      d: "zoxide searches the whole disk for `airflow`, which is slow"
+    answer: c
     explanation: |
       zoxide remembers the folders you visit. When the name is not a real path here, it jumps to the best match it has seen. It only knows folders you visited after you installed it.
     related_item: cli_tools

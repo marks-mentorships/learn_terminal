@@ -483,7 +483,6 @@ stages:
         lesson:   lessons/stage7/gh_auth.html
         exercise: exercises/stage7/gh_auth.html
         hints:    hints/stage7/gh_auth.md
-        quiz: quiz/stage7.yaml
         verifier: shell
         shell_checks:
           rules:
