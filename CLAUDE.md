@@ -10,7 +10,7 @@ Lessons, keys, quizzes, progress, `reset`, `lint`, `doctor` and `certificate` li
 
 To move to a new engine version:
 
-1. Change the tag in `pyproject.toml`: `learn-engine @ git+https://github.com/marks-mentorships/learn_engine@v0.1.1`.
+1. Change the tag in `pyproject.toml`: `learn-engine @ git+https://github.com/marks-mentorships/learn_engine@v0.1.2`.
 2. Run `uv lock` and `uv sync`.
 3. Run `uv run pytest` and `uv run terminal-learn lint`.
 4. Commit `pyproject.toml` and `uv.lock` together.
