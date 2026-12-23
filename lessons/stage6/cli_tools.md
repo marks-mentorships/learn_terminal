@@ -13,9 +13,9 @@ $ cp ~/.bashrc ~/.bashrc.bak    # WSL
 
 **zoxide** remembers every folder you visit. Later you type part of a name and it jumps to the folder you use most that matches.
 
-Say you are in your dbt project and want to open your Airflow project. There is no `airflow` folder here. Plain `cd airflow` fails. With zoxide, `cd airflow` takes you straight to `~/insurify/airflow`.
+Say you are in your dbt project and want to open your Airflow project. There is no `airflow` folder here. Plain `cd airflow` fails. With zoxide, `cd airflow` takes you straight to `~/work/airflow`.
 
-![You type cd airflow inside ~/insurify/dbt. There is no airflow folder there, but zoxide remembers the folders you have been to, ~/insurify/dbt, ~/insurify/airflow, ~/projects/dbt-Fundamental and ~/Downloads, and jumps to ~/insurify/airflow.](../../images/stage6/cli_tools/01_zoxide_jump.png)
+![You type cd airflow inside ~/work/dbt. There is no airflow folder there, but zoxide remembers the folders you have been to, ~/work/dbt, ~/work/airflow, ~/projects/dbt-Fundamental and ~/Downloads, and jumps to ~/work/airflow.](../../images/stage6/cli_tools/01_zoxide_jump.png)
 
 **Install:**
 
