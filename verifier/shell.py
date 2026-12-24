@@ -16,8 +16,10 @@ Rule types: path_exists, path_absent, file_contains, file_mode, answer_equals,
 shell_output, command_exists. Paths expand `~`; relative paths resolve against the repo root.
 """
 
+import contextlib
 import os
 import re
+import signal
 import stat
 import subprocess
 from glob import glob
@@ -93,18 +95,31 @@ def _check_answer_equals(rule: dict, item_id: str) -> list[TestResult]:
     return _result(rule, "answer_equals", ok, found)
 
 
+def _take_terminal_back() -> None:
+    """Make the course the terminal's foreground program again, or its next prompt suspends it.
+
+    A shell started with -i takes the terminal. If the last command replaces the shell, nobody gives it back.
+    The check keeps the terminal while it runs (no session of its own): ssh asks for a key's passphrase there.
+    """
+    mask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTTOU})  # or the next line suspends the course itself
+    with contextlib.suppress(OSError):  # not started from a terminal
+        os.tcsetpgrp(0, os.getpgrp())
+    signal.pthread_sigmask(signal.SIG_SETMASK, mask)
+
+
 def _check_shell_output(rule: dict, item_id: str) -> list[TestResult]:
     name = f"shell_output:{rule['cmd']}"
     shell = os.environ.get("SHELL", "/bin/bash")
     try:  # -ilc: login + interactive, so the student's real rc file is loaded
-        # its own session: an interactive shell takes the terminal, and the course is suspended if it does not give it back
         out = subprocess.run([shell, "-ilc", rule["cmd"]], capture_output=True, text=True,
-                             stdin=subprocess.DEVNULL, timeout=SHELL_TIMEOUT, start_new_session=True).stdout
+                             stdin=subprocess.DEVNULL, timeout=SHELL_TIMEOUT).stdout
         out = _ESCAPES.sub("", out)  # rc files / terminal integration can prepend escape codes
     except subprocess.TimeoutExpired:
         return _result(rule, name, False, f"`{rule['cmd']}` took longer than {SHELL_TIMEOUT}s (is your rc file hanging?)")
     except OSError as e:
         return _result(rule, name, False, f"could not run {shell}: {e}")
+    finally:
+        _take_terminal_back()
     return _result(rule, name, re.search(rule["expect"], out, re.M) is not None,
                    f"`{rule['cmd']}` printed {out.strip()!r}, expected /{rule['expect']}/", say_found=False)
 
