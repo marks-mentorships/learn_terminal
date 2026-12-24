@@ -60,7 +60,7 @@ The handlers are in `verifier/shell.py`. Relative paths start at the course root
 | Type | Fields | Passes when |
 |---|---|---|
 | `path_exists` | `path`, `kind` (`file` default, or `dir`) | the file or folder exists |
-| `path_absent` | `path` | nothing exists at the path |
+| `path_absent` | `path`, or a pattern such as `playground/my_exercise/**/*.tmp` | nothing exists at the path, or nothing matches the pattern (it looks in hidden folders too) |
 | `file_contains` | `path`, `pattern` | the multi-line regex matches the file |
 | `file_mode` | `path`, `mode` | the permission bits equal the mode, such as `"755"` |
 | `answer_equals` | `expected` | `answers/<id>.txt` equals the value |

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The final challenge: no recipe this time</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>The final challenge: no recipe this time</h1>
+<h2>What changes</h2>
+<p>Most exercises so far told you which commands to type. Real work does not. A teammate says &ldquo;tidy this folder before Friday&rdquo;, and you decide how.</p>
+<p>The last exercise of stage 5 works the same way. You get a messy project and four end states. The commands are up to you.</p>
+<p><img alt="Two cards. Most exercises so far: the page gives the steps, type this command, then this one, press v. The final challenge: the goal is a tidy project, and you choose the commands." src="../../images/stage5/final_challenge/01_recipe_vs_goal.png" /></p>
+<h2>Your toolbox</h2>
+<p>You already know every command you need:</p>
+<table>
+<thead>
+<tr>
+<th>I want to&hellip;</th>
+<th>Commands</th>
+<th>Stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>See where I am and what is here</td>
+<td><code>pwd</code>, <code>ls -la</code>, <code>cat</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Make, move, copy and delete</td>
+<td><code>mkdir</code>, <code>mv</code>, <code>cp</code>, <code>rm</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Save output in a file</td>
+<td><code>&gt;</code> and <code>&gt;&gt;</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Search inside files</td>
+<td><code>grep</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Search for files by name</td>
+<td><code>find</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Count, sort and pick a column</td>
+<td><code>wc</code>, <code>sort</code>, <code>uniq</code>, <code>cut</code>, joined with pipes</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Make a script runnable and run it</td>
+<td><code>chmod</code>, <code>./script.sh</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Give a value to a program</td>
+<td><code>export NAME=value</code></td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Forgot how one of them works? Press <code>c</code> in the course window. It opens a list of every lesson.</p>
+<h2>The project</h2>
+<p>The folder is a small sales project. The sales files are scattered, junk files are everywhere, and the report script does not run.</p>
+<p><img alt="Before and after. Before: sales_jan.csv sits in the project folder, the other two sales files are under downloads, and three .tmp files are spread around, one in a hidden folder. After: a data folder holds the three sales files, report.txt exists next to make_report.sh, and no .tmp files are left." src="../../images/stage5/final_challenge/02_messy_to_tidy.png" /></p>
+<h2>How to work without a recipe</h2>
+<ol>
+<li><strong>Look first.</strong> Run <code>ls -la</code> and read the README before you change anything.</li>
+<li><strong>Do one thing.</strong> Pick one goal and finish it.</li>
+<li><strong>Check it.</strong> <code>ls</code> after a move. <code>cat</code> after you write a file. <code>find</code> after you delete.</li>
+<li><strong>Press <code>v</code>.</strong> The check lists every goal as PASS or FAIL. Press it as often as you like.</li>
+</ol>
+<p><img alt="A loop of four boxes: look first with ls -la and cat README.txt, do one thing, check it with ls, cat and find, then press v, which shows PASS or FAIL for each goal. In the middle: one goal at a time." src="../../images/stage5/final_challenge/03_work_loop.png" /></p>
+<p>When a command fails, read the error message before you try something else. It often names the fix.</p>
+<h2>Safe to break</h2>
+<p>The project is a copy in <code>playground/final_challenge</code>. If you delete the wrong file, press <code>x</code> in the course window and you get a fresh copy. Then <code>cd</code> into the folder again: your tab still sits in the old copy, and it looks empty. Your real files are not touched.</p>
+<p><img alt="The original project is kept by the course. playground/final_challenge is your copy, and you can break it freely. Press x in the course window for a fresh copy." src="../../images/stage5/final_challenge/04_fresh_copy.png" /></p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Moving before the folder exists.</strong> With no folder named <code>data</code>, <code>mv sales_jan.csv data</code> renames the file to <code>data</code>. Make the folder first.</li>
+<li><strong>Copying instead of moving.</strong> <code>cp</code> leaves the old file behind. The folder is not tidy until the old one is gone.</li>
+<li><strong>Deleting by hand.</strong> Three junk files are easy. Three hundred are not. Let <code>find</code> do it.</li>
+<li><strong>Forgetting hidden folders.</strong> Plain <code>ls</code> does not show them. <code>ls -la</code> and <code>find</code> do.</li>
+<li><strong>Building the report too early.</strong> A report shows the project as it was at that moment. Build it again after you move the files.</li>
+<li><strong>Counting <code>error</code> and <code>ERROR</code> together.</strong> <code>grep</code> cares about capital letters unless you tell it not to.</li>
+</ul>
+<p>Press <code>n</code> and open the exercise.</p>
+</body>
+</html>

@@ -351,7 +351,41 @@ stages:
         title: "source: reload your config"
         type: lesson
         file: lessons/stage5/source.html
+
+      - id: final_challenge
+        title: "The final challenge"
+        type: exercise
+        lesson:   lessons/stage5/final_challenge.html
+        exercise: exercises/stage5/final_challenge.html
+        hints:    hints/stage5/final_challenge.md
+        verifier: shell
         quiz: quiz/stage5.yaml
+        shell_checks:
+          rules:
+            - {type: path_exists, path: playground/final_challenge/data, kind: dir, message: "There is no folder named data yet. Make it before you move anything. If data is a file, mv renamed a sales file: press x and start again."}
+            - {type: path_exists, path: playground/final_challenge/data/sales_jan.csv, kind: file, message: "sales_jan.csv is not in data yet. It starts in the project folder."}
+            - {type: path_exists, path: playground/final_challenge/data/sales_feb.csv, kind: file, message: "sales_feb.csv is not in data yet. It is somewhere under downloads."}
+            - {type: path_exists, path: playground/final_challenge/data/sales_mar.csv, kind: file, message: "sales_mar.csv is not in data yet. Search the project for it by name."}
+            - {type: path_absent, path: playground/final_challenge/sales_jan.csv, message: "sales_jan.csv is still in the project folder. Move it into data, do not copy it."}
+            - {type: path_absent, path: playground/final_challenge/downloads/sales_feb.csv, message: "downloads/sales_feb.csv is still there. Move it into data, do not copy it."}
+            - {type: path_absent, path: playground/final_challenge/downloads/old/sales_mar.csv, message: "downloads/old/sales_mar.csv is still there. Move it into data, do not copy it."}
+            - {type: path_absent, path: "playground/final_challenge/**/*.tmp", message: "A file whose name ends in .tmp is left. Search the whole project, hidden folders too, and delete every one."}
+            - {type: path_exists, path: playground/final_challenge/notes/tmp_ideas.txt, kind: file, message: "notes/tmp_ideas.txt is gone, but its name does not end in .tmp. Press x to reset and try again."}
+            - type: file_mode
+              path: playground/final_challenge/make_report.sh
+              mode: "755"
+              message: "Set it to 755, as in stage 4."
+            - type: file_contains
+              path: playground/final_challenge/report.txt
+              pattern: '^Owner: \S'
+              message: "It needs an Owner line with a name. Run ./make_report.sh, do what it asks, then save what it prints in report.txt."
+            - type: file_contains
+              path: playground/final_challenge/report.txt
+              pattern: '^Sales files: 3\nSales rows: 90$'
+              message: "It must count 3 sales files and 90 sales rows. Build it after all three sales files are in data."
+            - type: answer_equals
+              expected: "14-Canada"
+              message: "Write the number of ERROR lines in the two logs, a dash and the country with the most sales rows, like 7-Peru, into answers/final_challenge.txt."
 
   - id: stage_6_tools
     title: "Stage 6 — Tools"

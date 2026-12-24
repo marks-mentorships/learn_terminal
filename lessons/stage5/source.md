@@ -80,4 +80,4 @@ $ which learn-hello
 - **`source: no such file or directory`:** wrong name. Check `ls -a ~ | grep rc`.
 - **A `source` seems to do nothing:** nothing in the file changed. Check with `cat` or `tail`.
 
-This lesson has no exercise. Press `n` to continue to the next stage.
+This lesson has no exercise. Press `n` to continue. One exercise is left in this stage: the final challenge.

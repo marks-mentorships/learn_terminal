@@ -42,6 +42,19 @@ def test_path_absent(root):
     assert not run({"type": "path_absent", "path": "gone.txt"}).passed
     (root / "gone.txt").unlink()
     assert run({"type": "path_absent", "path": "gone.txt"}).passed
+    (root / "gone.txt").symlink_to("nowhere")
+    assert not run({"type": "path_absent", "path": "gone.txt"}).passed  # a broken link is still there
+
+
+def test_path_absent_takes_a_pattern(root):
+    rule = {"type": "path_absent", "path": "p/**/*.tmp"}
+    (root / "p" / ".cache").mkdir(parents=True)
+    (root / "p" / "tmp_ideas.txt").write_text("x")
+    assert run(rule).passed
+    for left in ("p/top.tmp", "p/.cache/hidden.tmp"):
+        (root / left).write_text("x")
+        assert not run(rule).passed, left
+        (root / left).unlink()
 
 
 def test_file_contains(root):

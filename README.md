@@ -181,7 +181,7 @@ terminal-learn lint             # for contributors: check the course files for m
 | 2 Files | `man` and `--help` · `mkdir` `touch` `cp` `mv` `rm` · `cat` `less` `head` `tail` · `>` and `>>` |
 | 3 Search & Pipes | `grep` · `find` · `wc` `sort` `uniq` and `\|` |
 | 4 Permissions & Processes | `chmod` and running scripts · `which` and `PATH` · `ps` `kill` Ctrl-C |
-| 5 Shell Config | `~/.zshrc` / `~/.bashrc` · `alias` · `export` · adding to `PATH` · `source` |
+| 5 Shell Config | `~/.zshrc` / `~/.bashrc` · `alias` · `export` · adding to `PATH` · `source` · the final challenge |
 | 6 Tools | Homebrew (Mac) / apt (WSL) · Oh My Zsh · zoxide, eza, lazygit, lzop · terminal apps · VSCode `code` · WSL files · uv |
 | 7 Git & SSH | `git config` · `ssh-keygen` · GitHub SSH · `gh auth login` · daily `gh` commands |
 

@@ -20,6 +20,7 @@ import os
 import re
 import stat
 import subprocess
+from glob import glob
 from pathlib import Path
 from typing import Callable
 
@@ -62,8 +63,9 @@ def _check_path_exists(rule: dict, item_id: str) -> list[TestResult]:
 
 
 def _check_path_absent(rule: dict, item_id: str) -> list[TestResult]:
-    ok = not (_path(rule["path"]).exists() or _path(rule["path"]).is_symlink())
-    return _result(rule, f"path_absent:{rule['path']}", ok, f"`{rule['path']}` should not exist", say_found=False)
+    # the path may be a pattern: **/*.tmp matches in every folder, and include_hidden adds folders like .cache
+    left = glob(os.path.expanduser(rule["path"]), root_dir=ROOT, recursive=True, include_hidden=True)
+    return _result(rule, f"path_absent:{rule['path']}", not left, f"`{rule['path']}` should not exist", say_found=False)
 
 
 def _check_file_contains(rule: dict, item_id: str) -> list[TestResult]:

@@ -1,0 +1,3 @@
+Ideas for next quarter. Keep this file.
+- one sales file per month, all in data/
+- a weekly report
