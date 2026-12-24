@@ -97,8 +97,9 @@ def _check_shell_output(rule: dict, item_id: str) -> list[TestResult]:
     name = f"shell_output:{rule['cmd']}"
     shell = os.environ.get("SHELL", "/bin/bash")
     try:  # -ilc: login + interactive, so the student's real rc file is loaded
+        # its own session: an interactive shell takes the terminal, and the course is suspended if it does not give it back
         out = subprocess.run([shell, "-ilc", rule["cmd"]], capture_output=True, text=True,
-                             stdin=subprocess.DEVNULL, timeout=SHELL_TIMEOUT).stdout
+                             stdin=subprocess.DEVNULL, timeout=SHELL_TIMEOUT, start_new_session=True).stdout
         out = _ESCAPES.sub("", out)  # rc files / terminal integration can prepend escape codes
     except subprocess.TimeoutExpired:
         return _result(rule, name, False, f"`{rule['cmd']}` took longer than {SHELL_TIMEOUT}s (is your rc file hanging?)")
