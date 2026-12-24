@@ -1,0 +1,29 @@
+topic: stage6_mac
+questions:
+  - id: stage6_01
+    difficulty: easy
+    type: multiple_choice
+    prompt: "You just installed Homebrew, but `brew` says `command not found`. What most likely went wrong?"
+    options:
+      a: "Homebrew only works as admin, so every command has to start with `sudo brew`"
+      b: "Homebrew does not work until you restart your Mac at least once after installing"
+      c: "`/opt/homebrew/bin` is not on your PATH yet. Add the `brew shellenv` line to `~/.zprofile` and open a new tab"
+      d: "Homebrew only works inside Terminal.app, so other terminal apps, such as iTerm2 or VS Code, cannot find the `brew` command"
+    answer: c
+    explanation: |
+      On Apple chip Macs Homebrew installs into `/opt/homebrew`, which is not on the default PATH. The installer prints a `brew shellenv` line that adds it. Homebrew refuses to run with `sudo` on purpose.
+    related_item: homebrew
+
+  - id: stage6_07
+    difficulty: medium
+    type: multiple_choice
+    prompt: "You installed Oh My Zsh and your own aliases stopped working. Why?"
+    options:
+      a: "The installer replaced `~/.zshrc` with its own template"
+      b: "Oh My Zsh turns every alias off until you add the `alias` plugin to `plugins=(...)`"
+      c: "Aliases only work in bash, and Oh My Zsh switches your shell from bash to zsh"
+      d: "The installer deleted every hidden file in your home folder"
+    answer: a
+    explanation: |
+      The Oh My Zsh installer replaces `~/.zshrc`, so the lines you added are no longer in it. They are in your backup, `~/.zshrc.bak`. Copy them to the bottom of the new file, then run `source ~/.zshrc`.
+    related_item: oh_my_zsh

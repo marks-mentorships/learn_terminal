@@ -119,7 +119,7 @@ stages:
         verifier: shell
         shell_checks:
           rules:
-            - {type: file_contains, path: playground/cp_mv_rm/report_backup.txt, pattern: "^Quarterly report \\(draft\\)$", message: "report_backup.txt is missing. Copy it: cp report_draft.txt report_backup.txt"}
+            - {type: file_contains, path: playground/cp_mv_rm/report_backup.txt, pattern: "^Quarterly report \\(draft\\)$", message: "It must be a copy of report_draft.txt. Run: cp report_draft.txt report_backup.txt"}
             - {type: path_exists, path: playground/cp_mv_rm/report_draft.txt, kind: file, message: "report_draft.txt is gone. Use cp (copy), not mv. Press x to reset and retry."}
             - {type: path_exists, path: playground/cp_mv_rm/archive/todo.txt, kind: file, message: "todo.txt is not in archive/ yet. Try: mv todo.txt archive/"}
             - {type: path_absent, path: playground/cp_mv_rm/todo.txt, message: "todo.txt is still in the main folder. mv moves it, cp only copies."}
@@ -175,7 +175,7 @@ stages:
             - type: file_contains
               path: playground/grep/errors.txt
               pattern: '\A(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d ERROR [^\n]*\n)+\Z'
-              message: "playground/grep/errors.txt is missing, or has lines that are not ERROR lines. Run: grep ERROR server.log > errors.txt (inside playground/grep)."
+              message: "It must hold the ERROR lines and nothing else. Run: grep ERROR server.log > errors.txt (inside playground/grep)."
 
       - id: find
         title: "Find files with find"
@@ -223,7 +223,7 @@ stages:
             - type: file_contains
               path: playground/pipes/unique_customers.txt
               pattern: '^\s*25\s*$'
-              message: "playground/pipes/unique_customers.txt is missing or wrong. Run: cut -d, -f2 orders.csv | tail -n +2 | sort | uniq | wc -l > unique_customers.txt (inside playground/pipes)."
+              message: "It must hold one number: how many different customers there are. Run: cut -d, -f2 orders.csv | tail -n +2 | sort | uniq | wc -l > unique_customers.txt (inside playground/pipes)."
 
   - id: stage_4_permissions
     title: "Stage 4 — Permissions & Processes"
@@ -240,7 +240,7 @@ stages:
             - type: file_mode
               path: playground/chmod_run_script/script.sh
               mode: "755"
-              message: "script.sh must be mode 755. Run: chmod 755 script.sh (inside playground/chmod_run_script)."
+              message: "Run: chmod 755 script.sh (inside playground/chmod_run_script)."
             - type: answer_equals
               expected: "LOCK-8642"
               message: "Run ./script.sh and write the code it prints (like LOCK-1234) into answers/chmod_run_script.txt."
@@ -260,7 +260,7 @@ stages:
             - type: file_contains
               path: playground/which_path/where.txt
               pattern: '/playground/which_path/tools/hello-tl$'
-              message: "where.txt is missing or wrong. After adding tools/ to PATH, run: which hello-tl > where.txt (inside playground/which_path)."
+              message: "After adding tools/ to PATH, run: which hello-tl > where.txt (inside playground/which_path)."
 
       - id: processes
         title: "Processes: ps, kill, Ctrl-C"
@@ -350,6 +350,7 @@ stages:
         lesson:   lessons/stage6/homebrew.html
         exercise: exercises/stage6/homebrew.html
         hints:    hints/stage6/homebrew.md
+        quiz: quiz/stage6_mac.yaml   # Mac-only questions
         verifier: shell
         shell_checks:
           rules:
@@ -370,6 +371,7 @@ stages:
         lesson:   lessons/stage6/apt.html
         exercise: exercises/stage6/apt.html
         hints:    hints/stage6/apt.md
+        quiz: quiz/stage6_wsl.yaml   # WSL-only questions
         verifier: shell
         shell_checks:
           rules:

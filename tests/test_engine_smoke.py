@@ -15,6 +15,7 @@ import pytest
 import yaml
 from learn_engine import Course, curriculum
 from learn_engine.exercises import seed_exercise
+from learn_engine.quiz import load_topics
 from learn_engine.session import run_verifier
 from typer.testing import CliRunner
 
@@ -67,6 +68,9 @@ def test_every_item_resolves(platform, monkeypatch):
             assert item.exercise_path.is_file(), item.id
             assert len(item.hints) == 3, item.id
             assert item.verifier in course.verifiers, item.id
+    for topic in load_topics(course.items):
+        for question in topic.questions:  # a Mac learner was never shown the apt lesson, and so on
+            assert course.get_item(question.related_item), f"{question.id} asks about an item hidden on {platform}"
 
 
 def test_list_command(tmp_path, monkeypatch):

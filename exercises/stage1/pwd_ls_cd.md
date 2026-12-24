@@ -56,7 +56,15 @@ cat treasure.txt
 
 **5. Write your answer.**
 
-Go back to the course folder with the same `cd` command you used in step 1, then type the secret word into the answer file. Replace `SECRET-WORD` with what you read:
+Go back to the course folder. You are several folders deep now, so the `cd learn_terminal` from step 1 would fail here. Start the path at `~`, your home folder. That works from anywhere:
+
+```bash
+cd ~/learn_terminal
+```
+
+Is your course folder somewhere else? Put that path after `cd` instead.
+
+Then type the secret word into the answer file. Replace `SECRET-WORD` with what you read:
 
 ```bash
 echo "SECRET-WORD" > answers/pwd_ls_cd.txt

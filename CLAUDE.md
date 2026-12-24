@@ -24,7 +24,7 @@ To move to a new engine version:
 | Hints | `hints/stageN/<id>.md`: exactly 3 `## Hint N` sections. Hint 3 gives the commands. |
 | Seed | `seed/<id>/`: starting files, copied to `playground/<id>/` (only exercises that need files) |
 | Reference solution | `tests/solutions/<id>.sh` (exercises that can be checked offline) |
-| Quiz | `quiz/stageN.yaml` |
+| Quiz | `quiz/stageN.yaml` (`quiz/stageN_mac.yaml` or `quiz/stageN_wsl.yaml` for a `platform:` item) |
 | Drawings | `drawings/src/stageN/<id>/NN_name.js`, rendered to `images/stageN/<id>/NN_name.png` |
 
 After writing Markdown, build the HTML: `uv run python build_lessons.py lessons/stageN/<id>.md exercises/stageN/<id>.md`. Commit both. Never edit `.html` by hand.
@@ -47,7 +47,7 @@ Items run in file order. IDs are descriptive, with no number prefix.
   exercise: exercises/stage1/my_exercise.html
   hints:    hints/stage1/my_exercise.md
   verifier: shell
-  quiz: quiz/stage1.yaml   # only on one item per stage
+  quiz: quiz/stage1.yaml   # on one item per stage; see Quizzes for Mac-only and WSL-only questions
   shell_checks:
     rules:
       - {type: path_exists, path: playground/my_exercise/out.txt, kind: file, message: "Run touch out.txt"}
@@ -67,7 +67,7 @@ The handlers are in `verifier/shell.py`. Relative paths start at the course root
 | `shell_output` | `cmd`, `expect` | the regex matches the output of `cmd` in the learner's login shell |
 | `command_exists` | `command` | the command is on the learner's PATH |
 
-- Every rule has a `message` that says the fix in one sentence.
+- Every rule has a `message` that says the fix in one sentence. A failed check prints what it found first (`answers/<id>.txt not found`, or what the answer file says), then the message.
 - Check the end state, not the commands. Learners may get there another way.
 - A playground exercise must fail on a fresh seed.
 - Keep regexes anchored so a check cannot pass by accident.
@@ -90,6 +90,8 @@ Read `lessons/stage7/git_config.md`, `exercises/stage7/git_config.md` and `hints
 ## Quizzes
 
 One file per stage, attached to one item of the stage. Copy the format of `quiz/stage7.yaml`.
+
+A question about a Mac-only or WSL-only item goes in `quiz/stageN_mac.yaml` or `quiz/stageN_wsl.yaml`, attached to an item with that `platform:`. The other platform then never sees it. A test checks this.
 
 - `multiple_choice` with four options `a` to `d`, an `explanation`, and a `related_item` that names an item id.
 - The correct option is not the longest one. Spread correct answers across `a`, `b`, `c` and `d`.

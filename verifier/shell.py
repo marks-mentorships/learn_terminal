@@ -2,7 +2,7 @@
 
 Reads `shell_checks.rules` from the matching curriculum.yaml item and dispatches
 each rule by `type`. One rule = one TestResult. Any rule may set `message:`,
-shown when the rule fails.
+the fix shown when the rule fails, after what the check found.
 
     - id: my_exercise
       type: exercise
@@ -35,8 +35,20 @@ def _path(p: str) -> Path:
     return ROOT / os.path.expanduser(p)  # absolute paths ignore ROOT
 
 
-def _result(rule: dict, name: str, ok: bool, fail_msg: str) -> list[TestResult]:
-    return [TestResult(name=name, passed=ok, message="" if ok else rule.get("message", fail_msg))]
+def _result(rule: dict, name: str, ok: bool, found: str, say_found: bool = True) -> list[TestResult]:
+    """A failed rule says what the check found, then the rule's `message:`, which says the fix.
+
+    say_found=False leaves the first part out where it adds nothing: a missing path is already named
+    by the message, and the command of a `shell_output` rule is not one the learner typed.
+    """
+    fix = rule.get("message")
+    if ok:
+        message = ""
+    elif fix and say_found:
+        message = f"{found}. {fix}"
+    else:
+        message = fix or found
+    return [TestResult(name=name, passed=ok, message=message)]
 
 
 # ---------------------------------------------------------------------------
@@ -46,19 +58,19 @@ def _result(rule: dict, name: str, ok: bool, fail_msg: str) -> list[TestResult]:
 def _check_path_exists(rule: dict, item_id: str) -> list[TestResult]:
     p, kind = _path(rule["path"]), rule.get("kind", "file")
     ok = p.is_dir() if kind == "dir" else p.is_file()
-    return _result(rule, f"path_exists:{rule['path']}", ok, f"{kind} `{rule['path']}` not found")
+    return _result(rule, f"path_exists:{rule['path']}", ok, f"{kind} `{rule['path']}` not found", say_found=False)
 
 
 def _check_path_absent(rule: dict, item_id: str) -> list[TestResult]:
     ok = not (_path(rule["path"]).exists() or _path(rule["path"]).is_symlink())
-    return _result(rule, f"path_absent:{rule['path']}", ok, f"`{rule['path']}` should not exist")
+    return _result(rule, f"path_absent:{rule['path']}", ok, f"`{rule['path']}` should not exist", say_found=False)
 
 
 def _check_file_contains(rule: dict, item_id: str) -> list[TestResult]:
     p = _path(rule["path"])
     ok = p.is_file() and re.search(rule["pattern"], p.read_text(errors="ignore"), re.M) is not None
     return _result(rule, f"file_contains:{rule['path']}", ok,
-                   f"`{rule['path']}` is missing or does not match /{rule['pattern']}/")
+                   f"`{rule['path']}` " + ("does not match yet" if p.is_file() else "is missing"))
 
 
 def _check_file_mode(rule: dict, item_id: str) -> list[TestResult]:
@@ -72,8 +84,11 @@ def _check_answer_equals(rule: dict, item_id: str) -> list[TestResult]:
     p = ROOT / "answers" / f"{item_id}.txt"
     got = p.read_text(errors="ignore").strip() if p.is_file() else None
     ok = got == str(rule["expected"]).strip()
-    return _result(rule, "answer_equals", ok,
-                   f"answers/{item_id}.txt not found" if got is None else "answer does not match yet")
+    if got is None:
+        found = f"answers/{item_id}.txt not found"
+    else:  # the learner's own text, cut short: a typo or an extra word is then easy to spot
+        found = f"answer does not match yet: answers/{item_id}.txt " + (f"says {got[:60]!r}" if got else "is empty")
+    return _result(rule, "answer_equals", ok, found)
 
 
 def _check_shell_output(rule: dict, item_id: str) -> list[TestResult]:
@@ -88,7 +103,7 @@ def _check_shell_output(rule: dict, item_id: str) -> list[TestResult]:
     except OSError as e:
         return _result(rule, name, False, f"could not run {shell}: {e}")
     return _result(rule, name, re.search(rule["expect"], out, re.M) is not None,
-                   f"`{rule['cmd']}` printed {out.strip()!r}, expected /{rule['expect']}/")
+                   f"`{rule['cmd']}` printed {out.strip()!r}, expected /{rule['expect']}/", say_found=False)
 
 
 def _check_command_exists(rule: dict, item_id: str) -> list[TestResult]:

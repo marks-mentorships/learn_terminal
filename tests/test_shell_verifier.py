@@ -71,6 +71,25 @@ def test_answer_equals(root):
     assert run(rule).passed
 
 
+def test_a_failed_check_says_what_it_found_before_the_fix(root):
+    (root / "answers").mkdir()
+    answer = {"type": "answer_equals", "expected": "42", "message": "Write the number."}
+    assert run(answer).message == "answers/demo.txt not found. Write the number."
+    (root / "answers" / "demo.txt").write_text("41\n")
+    assert run(answer).message == "answer does not match yet: answers/demo.txt says '41'. Write the number."
+    (root / "answers" / "demo.txt").write_text("\n")
+    assert run(answer).message == "answer does not match yet: answers/demo.txt is empty. Write the number."
+
+    text = {"type": "file_contains", "path": "out.txt", "pattern": "^ok$", "message": "Run it again."}
+    assert run(text).message == "`out.txt` is missing. Run it again."
+    (root / "out.txt").write_text("no\n")
+    assert run(text).message == "`out.txt` does not match yet. Run it again."
+
+    (root / "out.txt").chmod(0o644)
+    mode = {"type": "file_mode", "path": "out.txt", "mode": "755", "message": "Run chmod 755 out.txt"}
+    assert run(mode).message == "`out.txt` is mode 644, expected 755. Run chmod 755 out.txt"
+
+
 @pytest.fixture
 def fake_home(root, monkeypatch):
     """Real bash, but with HOME pointing at a temp dir holding a fake rc file."""
@@ -90,8 +109,8 @@ def test_shell_output(fake_home):
 
 def test_shell_output_timeout(fake_home, monkeypatch):
     monkeypatch.setattr(shell, "SHELL_TIMEOUT", 1)
-    r = run({"type": "shell_output", "cmd": "sleep 5", "expect": "."})
-    assert not r.passed and "took longer" in r.message
+    r = run({"type": "shell_output", "cmd": "sleep 5", "expect": ".", "message": "Add the alias."})
+    assert not r.passed and "took longer" in r.message and r.message.endswith(". Add the alias.")
 
 
 def test_command_exists(fake_home):
