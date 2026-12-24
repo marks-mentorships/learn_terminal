@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Exercise: Install uv and Python</title>
+<title>Exercise: Your own virtual environment</title>
 <style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
 h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
 pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
@@ -11,31 +11,53 @@ blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
 table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
 </head>
 <body>
-<h1>Exercise: Install uv and Python</h1>
+<h1>Exercise: Your own virtual environment</h1>
 <h2>Goal</h2>
-<p>Get <code>uv</code> working in a fresh terminal, then install a Python with it.</p>
+<p>Make a virtual environment, turn it on, install one library in it, and run a small Python program with it. The program&rsquo;s output goes into <code>out.txt</code>.</p>
 <h2>Before you start</h2>
 <p>Open a <strong>second terminal tab</strong>. Mac: <strong>Cmd + T</strong>. Windows: <strong>Ctrl + Shift + T</strong>, pick <strong>Ubuntu</strong>.</p>
+<p>Step 5 downloads a very small library, so you need to be online. Everything stays inside <code>playground/uv_python</code>.</p>
 <h2>Steps</h2>
-<p><strong>1. Check if uv is already there.</strong> You installed it during course setup, so this may already work:</p>
-<pre><code class="language-bash">uv --version
+<p><strong>1. Enter the playground.</strong></p>
+<pre><code class="language-bash">cd ~/learn_terminal/playground/uv_python
+pwd
+cat hello.py
 </code></pre>
-<p>It should print something like <code>uv 0.9.5</code>. If it does, skip to step 3.</p>
-<p><strong>2. Install uv.</strong> Same command on Mac and WSL (from <a href="https://docs.astral.sh/uv/getting-started/installation/">docs.astral.sh/uv</a>):</p>
-<pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh
+<p>The path must end in <code>playground/uv_python</code>, because <code>uv venv</code> works on the folder you are in. <code>hello.py</code> is a small Python program. The line <code>import cowsay</code> says that it needs a library named <code>cowsay</code>.</p>
+<p><strong>2. Make the environment.</strong></p>
+<pre><code class="language-bash">uv venv
+ls -a
 </code></pre>
-<p>On a fresh Ubuntu with no <code>curl</code>, run <code>sudo apt install -y curl</code> first. Then <strong>open a new terminal tab</strong> and run <code>uv --version</code> again.</p>
-<p><strong>3. Install Python.</strong></p>
-<pre><code class="language-bash">uv python install
+<p>There is a new hidden folder: <code>.venv</code>.</p>
+<p><strong>3. Turn it on.</strong></p>
+<pre><code class="language-bash">source .venv/bin/activate
+which python
 </code></pre>
-<p><strong>4. See what you got.</strong></p>
-<pre><code class="language-bash">uv python list --only-installed
+<p>Your prompt now starts with <code>(uv_python)</code>. The path that <code>which</code> prints ends in <code>playground/uv_python/.venv/bin/python</code>.</p>
+<p><strong>4. Run the program. It fails, and that is right.</strong></p>
+<pre><code class="language-bash">python hello.py
 </code></pre>
-<p><strong>5.</strong> Go back to the course window and press <code>v</code>.</p>
+<p>The last line says <code>ModuleNotFoundError: No module named 'cowsay'</code>. Your environment is new and has no libraries yet.</p>
+<p><strong>5. Install the library.</strong></p>
+<pre><code class="language-bash">uv pip install cowsay
+</code></pre>
+<p>The last line starts with <code>+ cowsay</code>.</p>
+<p><strong>6. Run it again, then save the output.</strong></p>
+<pre><code class="language-bash">python hello.py
+python hello.py &gt; out.txt
+</code></pre>
+<p>A cow says hello. The line under it, <code>I ran in:</code>, names the environment that ran the program. It is the one you made.</p>
+<p><strong>7. Turn it off.</strong></p>
+<pre><code class="language-bash">deactivate
+which python
+</code></pre>
+<p><code>(uv_python)</code> is gone from your prompt, and <code>which</code> does not find the <code>python</code> in <code>.venv</code> any more.</p>
+<p><strong>8.</strong> Go back to the course window and press <code>v</code>.</p>
 <h2>What the verifier checks</h2>
 <ul>
-<li>The <code>uv</code> command is found on your PATH.</li>
-<li><code>uv --version</code> prints a line that starts with <code>uv</code> and a number.</li>
+<li>A new terminal window finds the <code>uv</code> command.</li>
+<li><code>playground/uv_python/.venv/pyvenv.cfg</code> exists. <code>uv venv</code> writes that file.</li>
+<li><code>out.txt</code> holds the output of <code>hello.py</code>, and the program ran in <code>playground/uv_python/.venv</code>.</li>
 </ul>
 <h2>If it fails</h2>
 <table>
@@ -47,20 +69,37 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 </thead>
 <tbody>
 <tr>
+<td><code>command not found: python</code></td>
+<td>The environment is off. Run <code>source .venv/bin/activate</code>, then try again.</td>
+</tr>
+<tr>
+<td><code>no such file or directory: .venv/bin/activate</code></td>
+<td>You are in another folder, or <code>.venv</code> is not there yet. Do steps 1 and 2 again.</td>
+</tr>
+<tr>
+<td><code>A virtual environment already exists</code></td>
+<td>Type <code>n</code>. Then run <code>pwd</code>. In <code>playground/uv_python</code> you already did step 2, so go on with step 3. In any other folder, go back to step 1.</td>
+</tr>
+<tr>
+<td><code>No module named 'cowsay'</code> after step 5</td>
+<td>You installed it into another environment. Do steps 3 and 5 again.</td>
+</tr>
+<tr>
 <td><code>command not found: uv</code></td>
 <td>Open a new tab. Still missing? Run <code>ls ~/.local/bin</code> to see if uv is there, then <code>source ~/.zshrc</code> (Mac) or <code>source ~/.bashrc</code> (WSL).</td>
 </tr>
 <tr>
-<td><code>curl: command not found</code></td>
-<td>WSL: <code>sudo apt install -y curl</code>.</td>
+<td><code>command not found: terminal-learn</code></td>
+<td>You replaced the environment of the course itself. Run <code>cd ~/learn_terminal</code>, <code>source .venv/bin/activate</code> and <code>uv pip install -e .</code>. Your progress is kept.</td>
 </tr>
 <tr>
-<td><code>v</code> fails but your tab works</td>
-<td>Your PATH change may only be in the current tab. Close the tab, open a new one, check <code>uv --version</code> again, then press <code>v</code>.</td>
+<td>You want to start again</td>
+<td>Run <code>deactivate</code>, then press <code>x</code> in the course window. It deletes <code>.venv</code> and <code>out.txt</code>. Start at step 1.</td>
 </tr>
 </tbody>
 </table>
 <h2>After you pass</h2>
-<p>Stage 6 is done. You are ready for the starter courses: <strong>learn_dbt</strong>, <strong>learn_airflow</strong> and <strong>learn_spark</strong> all begin with <code>uv</code>. Press <code>n</code> to continue.</p>
+<p>Stage 6 is done. The README of the next course, <strong>learn_git_github</strong>, starts with the same three commands: <code>uv venv</code>, <code>source .venv/bin/activate</code> and <code>uv pip install</code>. So do the READMEs of <strong>learn_dbt</strong> and <strong>learn_spark</strong>.</p>
+<p>Press <code>n</code> to continue. A short quiz comes next.</p>
 </body>
 </html>

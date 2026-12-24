@@ -15,7 +15,8 @@ This is the course to take before learn_dbt, learn_airflow and learn_spark. Thos
 - Make scripts executable with `chmod`, and understand `PATH` and "command not found"
 - Customize your shell: `~/.zshrc` / `~/.bashrc`, `alias`, `export`, `source`
 - Edit commands fast with keyboard shortcuts like Ctrl + R, Ctrl + W and Ctrl + A
-- Install tools with Homebrew (Mac) or apt (WSL), set up VSCode's `code` command and uv
+- Install tools with Homebrew (Mac) or apt (WSL), and set up VSCode's `code` command
+- Give each Python project its own virtual environment with uv
 - Speed up daily work with zoxide, eza, lazygit and lzop
 - Configure Git, create an SSH key, and connect to GitHub
 

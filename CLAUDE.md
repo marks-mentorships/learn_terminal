@@ -117,7 +117,7 @@ uv run pytest tests/test_engine_smoke.py -k "grep or alias"
 uv run terminal-learn lint                                 # curriculum.yaml, files and quizzes agree
 ```
 
-`tests/test_engine_smoke.py` loads the course through learn_engine. For each offline exercise it checks three things: the checks fail on the fresh seed, `tests/solutions/<id>.sh` exits 0, and the checks then pass. It uses a temp course folder, a temp HOME and bash, so your own rc file, Git config and SSH keys are never touched. Exercises that need GitHub or an installed app are in its `LIVE` list with the reason, and are skipped.
+`tests/test_engine_smoke.py` loads the course through learn_engine. For each offline exercise it checks three things: the checks fail on the fresh seed, `tests/solutions/<id>.sh` exits 0, and the checks then pass. It uses a temp course folder, a temp HOME and bash, so your own rc file, Git config and SSH keys are never touched. Exercises that need GitHub or an installed app are in its `LIVE` list with the reason, and are skipped. `uv_python` does run: it needs the internet, because it installs one small library.
 
 A solution script runs from the course root. Get the answer from the seeded files, as a learner would; do not write the expected value into the script. For the rc file, use `"$HOME/.$(basename "$SHELL")rc"`.
 

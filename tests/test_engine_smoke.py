@@ -28,7 +28,6 @@ LIVE = {
     "homebrew": "needs Homebrew, tree and jq installed on this computer",
     "apt": "needs tree and jq installed with apt on this computer",
     "vscode_code_cmd": "needs VS Code installed on this computer",
-    "uv_python": "needs uv on the login shell's PATH; there is no unsolved state to check",
     "github_ssh": "needs GitHub: logs in with the learner's real SSH key",
     "gh_auth": "needs GitHub: checks the learner's gh login",
 }

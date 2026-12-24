@@ -33,7 +33,7 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 </tr>
 <tr>
 <td><code>uv venv</code></td>
-<td>Makes a <strong>virtual environment</strong>: a private folder of libraries for one project</td>
+<td>Makes a virtual environment: a private folder of libraries for one project</td>
 </tr>
 <tr>
 <td><code>uv pip install requests</code></td>
@@ -41,9 +41,55 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 </tr>
 </tbody>
 </table>
-<p>You already installed uv in the README to set up this course. This stage makes sure it works, then gets Python.</p>
 <p><img alt="uv in the middle with three arms: uv python install gives you a Python, uv venv makes a .venv folder, and uv pip install requests adds libraries. None of it needs sudo." src="../../images/stage6/uv_python/01_uv_does_all.png" /></p>
-<h2>Install uv</h2>
+<p>You already used it. If you followed the README to set up this course, you typed these three lines:</p>
+<pre><code class="language-bash">uv venv
+source .venv/bin/activate
+uv pip install -e .
+</code></pre>
+<p>The READMEs of the next courses, <strong>learn_git_github</strong>, <strong>learn_dbt</strong> and <strong>learn_spark</strong>, start with these lines too. learn_dbt adds <code>--python 3.12</code> to the first one, to pick the version of Python. <strong>learn_airflow</strong> uses <code>uv sync</code>, which makes the environment for you. This lesson explains what each line does.</p>
+<h2>One environment per project</h2>
+<p>A <strong>library</strong> is code that somebody else wrote and that your program uses. Two projects often need different versions of the same library. If they share one folder of libraries, one of them breaks.</p>
+<p>So each project gets its own <strong>virtual environment</strong>: a folder named <code>.venv</code> inside the project. It holds a Python and the libraries of that project. Other projects do not see it.</p>
+<p><img alt="Two project folders, learn_dbt and learn_airflow, each with its own .venv folder holding different libraries: dbt-core in one and apache-airflow in the other." src="../../images/stage6/uv_python/02_venv_per_project.png" /></p>
+<h2>Make it: <code>uv venv</code></h2>
+<p>Go into the project folder first. Then:</p>
+<pre><code class="language-bash">$ uv venv
+Using CPython 3.14.7
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+</code></pre>
+<p>The name <code>.venv</code> starts with a dot, so only <code>ls -a</code> shows the folder. The last line of the output is your next command.</p>
+<h2>Turn it on: <code>source .venv/bin/activate</code></h2>
+<p>Turning an environment on is called <strong>activating</strong> it:</p>
+<pre><code class="language-bash">$ source .venv/bin/activate
+(uv_python) $ which python
+/Users/sam/learn_terminal/playground/uv_python/.venv/bin/python
+</code></pre>
+<p>You know both parts of this command already:</p>
+<ul>
+<li><code>source</code> (stage 5) runs the lines of a file in the window you are in.</li>
+<li>The file <code>activate</code> puts the folder <code>.venv/bin</code> at the front of your <code>PATH</code> (stage 4).</li>
+</ul>
+<p>The shell searches <code>PATH</code> from left to right, and the first match wins. So <code>python</code> is now the one in <code>.venv</code>.</p>
+<p><img alt="PATH before and after. Before, it starts with /usr/local/bin and /usr/bin. After source .venv/bin/activate, the folder .venv/bin comes first, so python is found there." src="../../images/stage6/uv_python/06_activate.png" /></p>
+<p>The prompt changes too. <code>(uv_python)</code> is the name of the project folder. It tells you which environment is on.</p>
+<p><code>source</code> changes only the window you type it in. A new tab starts with the environment off. That is why you type <code>source .venv/bin/activate</code> again each time you come back to a project.</p>
+<h2>Add a library: <code>uv pip install</code></h2>
+<pre><code class="language-bash">(uv_python) $ uv pip install cowsay
+ + cowsay==6.1
+</code></pre>
+<p>The library goes into <code>.venv</code> and nowhere else. If you forget this step, your program stops with this error:</p>
+<pre><code>ModuleNotFoundError: No module named 'cowsay'
+</code></pre>
+<p>Read it as: &ldquo;the Python you are using does not have this library&rdquo;. Check that the right environment is on, then install the library.</p>
+<p>In <code>uv pip install -e .</code>, the dot is the folder you are in. It installs the project in that folder, with every library it needs.</p>
+<h2>Turn it off: <code>deactivate</code></h2>
+<pre><code class="language-bash">(uv_python) $ deactivate
+$
+</code></pre>
+<p><code>PATH</code> is back to what it was. The <code>.venv</code> folder stays, ready for the next time.</p>
+<h2>How uv got on your computer</h2>
 <p>The official command from <a href="https://docs.astral.sh/uv/getting-started/installation/">docs.astral.sh/uv</a>, the same on Mac and WSL:</p>
 <pre><code class="language-bash">curl -LsSf https://astral.sh/uv/install.sh | sh
 </code></pre>
@@ -52,22 +98,21 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8p
 <blockquote>
 <p><strong>Security note.</strong> <code>curl ... | sh</code> runs a script from the internet without you reading it first. Only do this with a URL from the tool&rsquo;s <strong>official</strong> site. Never use one from a random post, chat or video. If you want to read it first, open <code>https://astral.sh/uv/install.sh</code> in a browser.</p>
 </blockquote>
-<p>No <code>curl</code> on a fresh WSL Ubuntu? Run <code>sudo apt install -y curl</code> first.</p>
-<p>The installer puts uv in <code>~/.local/bin</code> and adds that folder to your PATH in your shell config. <strong>Open a new terminal tab</strong> after it finishes.</p>
+<p>The installer puts uv in <code>~/.local/bin</code> and adds that folder to your PATH in your shell config. A tab that was already open does not know about it, so open a new one after an install.</p>
 <p><img alt="PATH is searched left to right and starts with ~/.local/bin, where the uv program lives. uv keeps its own Python in ~/.local/share/uv/python and leaves the system Python in /usr/bin untouched." src="../../images/stage6/uv_python/04_where_it_lives.png" /></p>
-<h2>Install Python with uv</h2>
+<h2>Get a newer Python</h2>
+<p><code>uv venv</code> uses a Python that is on your computer. If there is none, it downloads one. To download the latest one yourself:</p>
 <pre><code class="language-bash">uv python install
 </code></pre>
-<p>This downloads the latest Python and keeps it in uv&rsquo;s own folder. Your system Python is not touched. To see Pythons that uv can use:</p>
+<p>It goes into uv&rsquo;s own folder. Your system Python is not touched. To see every Python that uv can use:</p>
 <pre><code class="language-bash">uv python list --only-installed
 </code></pre>
-<h2>What comes next</h2>
-<p>uv is the first thing the other courses ask for. When you start <strong>learn_dbt</strong>, <strong>learn_airflow</strong> or <strong>learn_spark</strong>, you will run <code>uv venv</code> and <code>uv pip install ...</code> right away.</p>
-<p><img alt="Two project folders, learn_dbt and learn_airflow, each with its own .venv folder holding different libraries: dbt-core in one and apache-airflow in the other." src="../../images/stage6/uv_python/02_venv_per_project.png" /></p>
 <h2>Common mistakes</h2>
 <ul>
+<li><strong><code>command not found: python</code>.</strong> The environment is off. Run <code>source .venv/bin/activate</code>.</li>
+<li><strong>Installing before <code>uv venv</code>.</strong> <code>uv pip install</code> looks for a <code>.venv</code> in the folders above you too. Your library can end up in another project. Make the environment first.</li>
+<li><strong>Running <code>uv venv</code> in the wrong folder.</strong> Check with <code>pwd</code>. If uv asks to replace an environment you still need, answer <code>n</code>.</li>
 <li><strong><code>command not found: uv</code>.</strong> The terminal was open before the install. Open a new tab, or run <code>source ~/.zshrc</code> (Mac) or <code>source ~/.bashrc</code> (WSL).</li>
-<li><strong><code>curl: command not found</code> (WSL).</strong> <code>sudo apt install -y curl</code>.</li>
 <li><strong>Using <code>sudo</code> with the installer.</strong> Do not. uv installs into your home folder.</li>
 </ul>
 <p><img alt="A tab opened before the install says zsh: command not found: uv, while a new tab opened after the install prints the uv version. You can also run source ~/.zshrc on Mac or source ~/.bashrc on WSL." src="../../images/stage6/uv_python/05_new_tab.png" /></p>

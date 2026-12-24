@@ -477,10 +477,14 @@ stages:
             - type: command_exists
               command: uv
               message: "`uv` not found. Install it from docs.astral.sh/uv, then open a new terminal tab."
-            - type: shell_output
-              cmd: "uv --version"
-              expect: "uv \\d+\\.\\d+"
-              message: "`uv --version` did not print a version. Open a new tab and try again."
+            - type: path_exists
+              path: playground/uv_python/.venv/pyvenv.cfg
+              kind: file
+              message: "No virtual environment in playground/uv_python yet. Go into that folder, then run: uv venv"
+            - type: file_contains   # the path proves that this environment ran it, not the course's own .venv
+              path: playground/uv_python/out.txt
+              pattern: '^I ran in: .*/playground/uv_python/\.venv$'
+              message: "Inside playground/uv_python, run source .venv/bin/activate, then uv pip install cowsay, then python hello.py > out.txt."
 
   - id: stage_7_git_ssh
     title: "Stage 7 — Git & SSH"

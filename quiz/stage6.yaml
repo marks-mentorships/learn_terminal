@@ -41,3 +41,17 @@ questions:
     explanation: |
       zoxide remembers the folders you visit. When the name is not a real path here, it jumps to the best match it has seen. It only knows folders you visited after you installed it.
     related_item: cli_tools
+
+  - id: stage6_08
+    difficulty: medium
+    type: multiple_choice
+    prompt: "Yesterday you installed a library in a project's `.venv`. Today, in a new tab, `python` does not find it. What do you type?"
+    options:
+      a: "`uv venv`, because an environment is deleted when you close the tab"
+      b: "`uv python install`, because every new tab needs its own Python"
+      c: "`uv pip install` again, because a library only stays until you close the tab"
+      d: "`source .venv/bin/activate`, because a new tab starts with it off"
+    answer: d
+    explanation: |
+      Activating changes `PATH` only in the window where you typed it. The environment and its libraries are still in the `.venv` folder. Option a would offer to replace it with an empty one.
+    related_item: uv_python

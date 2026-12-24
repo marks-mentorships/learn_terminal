@@ -46,6 +46,8 @@ The terms of this course, in plain words.
 ## Tools, Git and GitHub
 
 - **Package manager**: a tool that installs other programs: Homebrew on Mac, apt on Ubuntu.
+- **Library**: code that somebody else wrote and that your program uses. `uv pip install` adds one.
+- **Virtual environment**: a folder named `.venv` with a Python and the libraries of one project. `source .venv/bin/activate` turns it on, `deactivate` turns it off.
 - **Git**: a tool that records the history of your project.
 - **Commit**: a saved snapshot of your project in Git.
 - **Repository (repo)**: a project folder together with its Git history.
