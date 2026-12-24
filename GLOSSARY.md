@@ -9,6 +9,7 @@ The terms of this course, in plain words.
 - **Prompt**: the short text at the start of the line that says the shell is ready. It usually ends with `%` (zsh) or `$` (bash).
 - **Command**: a line you type and run with Enter, such as `ls -la`.
 - **Option (flag)**: an extra word starting with `-` that changes what a command does, such as `-a` in `ls -a`.
+- **Manual page (man page)**: the help text that comes with a command. `man ls` opens the one for `ls`. Press `q` to close it.
 - **WSL**: Windows Subsystem for Linux. It runs a real Linux (Ubuntu) inside Windows.
 
 ## Files and folders

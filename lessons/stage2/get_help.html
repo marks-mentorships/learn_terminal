@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Get help: error messages, `man` and `--help`</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>Get help: error messages, <code>man</code> and <code>--help</code></h1>
+<h2>Nobody remembers every flag</h2>
+<p><code>ls</code> alone has more than 40 flags. People who use the terminal every day still look them up. What they know is <strong>where to look</strong>:</p>
+<ol>
+<li>The <strong>error message</strong>. It often says what went wrong.</li>
+<li>The <strong>manual</strong>: <code>man ls</code>.</li>
+<li>The tool&rsquo;s own summary: <code>uv --help</code>.</li>
+</ol>
+<p><img alt="A puzzled person asks &quot;which flag was it?&quot; Three arrows point to three places to look: 1. the error message, which says what went wrong, 2. man ls, the manual on your computer, and 3. uv --help, the short summary of a tool." src="../../images/stage2/get_help/01_where_to_look.png" /></p>
+<h2>Read the error message first</h2>
+<p>Do not skip the error. Read it word by word.</p>
+<pre><code class="language-bash">$ ls photoz
+ls: photoz: No such file or directory
+</code></pre>
+<p>It has three parts, split by colons:</p>
+<ul>
+<li><code>ls</code>: the program that is talking.</li>
+<li><code>photoz</code>: what it was working on.</li>
+<li><code>No such file or directory</code>: what went wrong.</li>
+</ul>
+<p>So <code>ls</code> found nothing named <code>photoz</code>. Check the spelling. You do not need a new command.</p>
+<ul>
+<li><strong>Mac:</strong> <code>ls: photoz: No such file or directory</code></li>
+<li><strong>WSL:</strong> <code>ls: cannot access 'photoz': No such file or directory</code></li>
+</ul>
+<p><img alt="A terminal shows the command ls photoz and the error ls: photoz: No such file or directory. Arrows label its three parts: ls is who is talking, photoz is about what, and No such file or directory is what went wrong." src="../../images/stage2/get_help/02_error_parts.png" /></p>
+<p>Another message you will see a lot:</p>
+<ul>
+<li><strong>Mac:</strong> <code>zsh: command not found: ehco</code></li>
+<li><strong>WSL:</strong> <code>Command 'ehco' not found, did you mean: command 'echo' ...</code></li>
+</ul>
+<p>This time the shell is talking. It does not know the word <code>ehco</code>. You made a typo (<code>echo</code>), or the tool is not installed. Ubuntu also names packages you could install. Check your spelling before you install one.</p>
+<h2><code>man</code>: the manual</h2>
+<p>Almost every command comes with a <strong>manual page</strong>. Open it with <code>man</code> and the name of the command:</p>
+<pre><code class="language-bash">$ man ls
+</code></pre>
+<p>The manual takes over the window. You are inside a viewer now, not at the prompt. The last line of the window tells you so:</p>
+<ul>
+<li><strong>Mac:</strong> a colon, <code>:</code></li>
+<li><strong>WSL:</strong> <code>Manual page ls(1) line 1 (press h for help or q to quit)</code></li>
+</ul>
+<p>Five keys are enough:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Space</strong></td>
+<td>Next page</td>
+</tr>
+<tr>
+<td><strong>b</strong></td>
+<td>Back one page</td>
+</tr>
+<tr>
+<td><code>/word</code>, then <strong>Enter</strong></td>
+<td>Search for <code>word</code></td>
+</tr>
+<tr>
+<td><strong>n</strong></td>
+<td>Jump to the next match</td>
+</tr>
+<tr>
+<td><strong>q</strong></td>
+<td>Quit and go back to the prompt</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Left: the screen of man ls with the headings NAME and SYNOPSIS and a colon at the bottom, which means you are inside the manual. Right: the keys space for next page, b for back a page, /word to search, n for the next match, and q to quit." src="../../images/stage2/get_help/03_man_keys.png" /></p>
+<h2>What a manual page says</h2>
+<p>The top of <code>man ls</code> on a Mac:</p>
+<pre><code>NAME
+     ls – list directory contents
+
+SYNOPSIS
+     ls [-@ABCFGHILOPRSTUWabcdefghiklmnopqrstuvwxy1%,] [--color=when] [-D format] [file ...]
+
+DESCRIPTION
+     For each operand that names a file of a type other than directory, ls displays its name ...
+</code></pre>
+<ul>
+<li><strong>NAME</strong>: one line that says what the command does. The manual says <strong>directory</strong> where this course says folder.</li>
+<li><strong>SYNOPSIS</strong>: the shape of the command. Square brackets mean &ldquo;you may leave this out&rdquo;. Three dots mean &ldquo;one or more&rdquo;. The long run of letters is every one-letter flag <code>ls</code> knows.</li>
+<li><strong>DESCRIPTION</strong>: each flag with one or two lines about it. This is the long part.</li>
+</ul>
+<p><strong>WSL:</strong> the SYNOPSIS looks different, and it changes with your Ubuntu version. The brackets and dots mean the same.</p>
+<p><img alt="The SYNOPSIS line of ls taken apart: ls is the command, the square brackets with -a -l -h hold the flags and may be left out, and the square brackets with file and three dots are what to list, one or more." src="../../images/stage2/get_help/04_synopsis.png" /></p>
+<h2>Find one flag fast</h2>
+<p>Do not read the whole page. Search it.</p>
+<p>Say <code>ls -l</code> shows a size like <code>5242880</code> and you want a size a person can read. Open <code>man ls</code>, type <code>/sizes</code> and press <strong>Enter</strong>. The viewer jumps to the first place with that word. Press <strong>n</strong> until you reach a flag that fits:</p>
+<ul>
+<li><strong>Mac:</strong> <code>-h      When used with the -l option, use unit suffixes: Byte, Kilobyte, Megabyte, ...</code></li>
+<li><strong>WSL:</strong> <code>-h, --human-readable</code>, which prints sizes such as <code>1K</code> and <code>234M</code>.</li>
+</ul>
+<p>Press <strong>q</strong>, then try it:</p>
+<pre><code class="language-bash">$ ls -lh
+</code></pre>
+<h2><code>--help</code>: the short version</h2>
+<p>Many tools print a summary when you add <code>--help</code>. Try it with <code>uv</code>, the tool you installed during setup:</p>
+<pre><code class="language-bash">$ uv --help
+An extremely fast Python package manager.
+
+Usage: uv [OPTIONS] &lt;COMMAND&gt;
+
+Commands:
+  auth       Manage authentication
+  run        Run a command or script
+  init       Create a new project
+  ...
+</code></pre>
+<p>There is no viewer this time. The text prints and you are back at the prompt. Scroll up to read it.</p>
+<p><code>--help</code> also works on one part of a tool. <code>uv venv --help</code> explains only <code>uv venv</code>.</p>
+<h2>Mac vs WSL</h2>
+<p>The everyday commands, such as <code>ls</code>, <code>cat</code> and <code>cp</code>, come from two families. A Mac has the BSD family. Ubuntu follows the GNU family. The flags in this course work in both. <code>--help</code> does not:</p>
+<table>
+<thead>
+<tr>
+<th>You type</th>
+<th>Mac</th>
+<th>WSL (Ubuntu)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>man ls</code></td>
+<td>Opens the manual</td>
+<td>Opens the manual</td>
+</tr>
+<tr>
+<td><code>ls --help</code></td>
+<td><code>ls: unrecognized option `--help'</code>, then one <code>usage:</code> line</td>
+<td>Prints every flag</td>
+</tr>
+<tr>
+<td><code>uv --help</code>, <code>git --help</code></td>
+<td>Prints the help</td>
+<td>Prints the help</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Two terminal windows run ls --help. On the Mac it prints ls: unrecognized option and only one usage line. On WSL it prints the full list of flags. Below both: man ls works on both." src="../../images/stage2/get_help/05_mac_vs_wsl.png" /></p>
+<p>So on a Mac, use <code>man</code> for the commands that came with the computer. Tools you install yourself, such as <code>uv</code> and <code>git</code>, understand <code>--help</code> on both.</p>
+<p>A flag from a web page may not exist on your computer. The manual on <strong>your</strong> computer is right for your computer.</p>
+<h2>Still stuck?</h2>
+<p>Copy the exact error message and search the web for it, with quotes around it. When you ask a person, send three things: the command you typed, the full error, and what you expected to happen.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Stuck inside the manual.</strong> Press <strong>q</strong>. Do not close the window.</li>
+<li><strong><code>Pattern not found</code>.</strong> On a Mac the search is picky about capital letters: <code>/number</code> does not find <code>Number</code>. Search for a part of the word instead, such as <code>/umber</code>.</li>
+<li><strong><code>No manual entry for ...</code>.</strong> Not every command has a page. Try the command with <code>--help</code>.</li>
+<li><strong><code>ls man</code> instead of <code>man ls</code>.</strong> <code>man</code> comes first, then the command you want to read about.</li>
+<li><strong>One dash: <code>-help</code>.</strong> Many tools read that as four one-letter flags. Type two dashes.</li>
+</ul>
+<p>Press <code>n</code> and do the exercise.</p>
+</body>
+</html>

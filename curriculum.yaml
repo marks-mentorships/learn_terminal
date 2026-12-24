@@ -94,6 +94,19 @@ stages:
   - id: stage_2_files
     title: "Stage 2 — Files"
     items:
+      - id: get_help
+        title: "Get help: man and --help"
+        type: exercise
+        lesson:   lessons/stage2/get_help.html
+        exercise: exercises/stage2/get_help.html
+        hints:    hints/stage2/get_help.md
+        verifier: shell
+        shell_checks:
+          rules:
+            - type: answer_equals
+              expected: "faint-jacket-26"
+              message: "List boxes by size with a flag from man ls, print the biggest file with line numbers (a flag from man cat), and write the word on line 97 into answers/get_help.txt."
+
       - id: mkdir_touch
         title: "mkdir and touch"
         type: exercise

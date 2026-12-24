@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Exercise: Look it up</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>Exercise: Look it up</h1>
+<h2>Goal</h2>
+<p>Find two flags in the manual, use them, and read one word from a long file. Write the word into an answer file.</p>
+<p>This page does not tell you the flags. The manual does.</p>
+<h2>Before you start</h2>
+<p>Open a <strong>second terminal tab</strong>:</p>
+<ul>
+<li><strong>Mac:</strong> <strong>Cmd + T</strong>.</li>
+<li><strong>Windows (WSL):</strong> <strong>Ctrl + Shift + T</strong>, in an <strong>Ubuntu</strong> tab.</li>
+</ul>
+<h2>Steps</h2>
+<p><strong>1. Enter the playground.</strong></p>
+<pre><code class="language-bash">cd ~/learn_terminal/playground/get_help
+ls boxes
+</code></pre>
+<p>You see eight files, from <code>alder.txt</code> to <code>willow.txt</code>. One of them is bigger than the others.</p>
+<p><strong>2. Find the flag that sorts by size.</strong></p>
+<pre><code class="language-bash">man ls
+</code></pre>
+<p>You are inside the manual now. Type <code>/size</code> and press <strong>Enter</strong>. Press <strong>n</strong> to jump from match to match, until you reach the flag that <strong>sorts</strong> by size. Read its line, then press <strong>q</strong>.</p>
+<p><strong>WSL:</strong> <code>ls --help</code> prints the same flags without a viewer. Use the one you like.</p>
+<p><strong>3. Use the flag.</strong> Run <code>ls</code> on the <code>boxes</code> folder again, with the flag you found. The biggest file is now first. Remember its name.</p>
+<p><strong>4. Find the flag that numbers the lines.</strong></p>
+<pre><code class="language-bash">man cat
+</code></pre>
+<p>This page is short. Read the list of flags and find the one that puts a number in front of every line. Press <strong>q</strong>.</p>
+<p><strong>5. Print the biggest file with line numbers.</strong> Use <code>cat</code>, your new flag and the file from step 3. The output is long. Scroll up and find line <strong>97</strong>. The word on that line looks like <code>brave-otter-12</code>.</p>
+<p><strong>6. Write the word.</strong> Go back to the course folder first. Replace <code>THE-WORD</code> with what you read:</p>
+<pre><code class="language-bash">cd ~/learn_terminal
+echo &quot;THE-WORD&quot; &gt; answers/get_help.txt
+</code></pre>
+<p><strong>7.</strong> Go back to the course window and press <code>v</code>.</p>
+<h2>What the verifier checks</h2>
+<ul>
+<li><code>answers/get_help.txt</code> contains the word on line 97 of the biggest file in <code>boxes</code>.</li>
+</ul>
+<h2>If it fails</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The manual does not close</td>
+<td>Press <code>q</code>.</td>
+</tr>
+<tr>
+<td><code>Pattern not found</code> after <code>/size</code></td>
+<td>Type the word in small letters, then press Enter.</td>
+</tr>
+<tr>
+<td><strong>WSL:</strong> <code>man: command not found</code> or <code>No manual entry for ls</code></td>
+<td>Use <code>ls --help</code> and <code>cat --help</code>. They list the same flags.</td>
+</tr>
+<tr>
+<td>The file has no line 97</td>
+<td>It is not the biggest file. Check the flag: a small letter and a capital letter are two different flags. Did you turn <code>ls</code> into <code>eza</code> in stage 6? Then type <code>command ls</code> in place of <code>ls</code>.</td>
+</tr>
+<tr>
+<td><code>answers/get_help.txt not found</code></td>
+<td>You wrote the file in the wrong folder. <code>cd ~/learn_terminal</code>, then run <code>echo</code> again.</td>
+</tr>
+<tr>
+<td><code>answer does not match yet</code></td>
+<td>Check three things: you sorted by <strong>size</strong>, you printed the <strong>first</strong> file of that list, and you read line <strong>97</strong>. Copy the whole word, with both dashes.</td>
+</tr>
+<tr>
+<td>You messed up the playground</td>
+<td>Press <code>x</code> in the course window to reset it.</td>
+</tr>
+</tbody>
+</table>
+<h2>After you pass</h2>
+<p>Press <code>n</code> to move on. When a later lesson shows a flag you do not know, look it up with <code>man</code>.</p>
+</body>
+</html>

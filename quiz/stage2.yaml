@@ -69,3 +69,17 @@ questions:
     explanation: |
       `>` replaces everything in the file. To keep the old lines and add a new one, use `>>` (append).
     related_item: redirection
+
+  - id: stage2_06
+    difficulty: easy
+    type: multiple_choice
+    prompt: "You forgot which `ls` flag sorts files by size. How do you find it on your own computer?"
+    options:
+      a: "Run `man ls`, then type `/size` and press Enter to search"
+      b: "Run `ls man`, which prints the manual of `ls` on the screen"
+      c: "Run `help ls size`, which searches every manual on the computer"
+      d: "Try every flag from `-a` to `-z` until the order changes"
+    answer: a
+    explanation: |
+      `man ls` opens the manual of `ls`. Inside it, `/size` searches for the word, `n` jumps to the next match and `q` quits. On WSL, `ls --help` lists the flags too.
+    related_item: get_help
