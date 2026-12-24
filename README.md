@@ -9,12 +9,14 @@ This is the course to take before learn_dbt, learn_airflow and learn_spark. Thos
 ## What you'll be able to do
 
 - Move around your computer with `pwd`, `ls` and `cd`, using absolute and relative paths
+- Read an error message, and look up a flag you forgot with `man` and `--help`
 - Create, copy, move, delete and read files, and redirect output with `>` and `>>`
 - Search with `grep` and `find`, and chain commands with pipes `|`
 - Make scripts executable with `chmod`, and understand `PATH` and "command not found"
 - Customize your shell: `~/.zshrc` / `~/.bashrc`, `alias`, `export`, `source`
 - Edit commands fast with keyboard shortcuts like Ctrl + R, Ctrl + W and Ctrl + A
-- Install tools with Homebrew (Mac) or apt (WSL), set up VSCode's `code` command and uv
+- Install tools with Homebrew (Mac) or apt (WSL), and set up VSCode's `code` command
+- Give each Python project its own virtual environment with uv
 - Speed up daily work with zoxide, eza, lazygit and lzop
 - Configure Git, create an SSH key, and connect to GitHub
 
@@ -177,10 +179,10 @@ terminal-learn lint             # for contributors: check the course files for m
 | --- | --- |
 | 0 Setup | What a terminal, a shell and a prompt are · Terminal.app (Mac) · Installing WSL (Windows) |
 | 1 Navigate | `pwd` `ls` `cd` · absolute and relative paths · hidden files · command line shortcuts |
-| 2 Files | `mkdir` `touch` `cp` `mv` `rm` · `cat` `less` `head` `tail` · `>` and `>>` |
+| 2 Files | `man` and `--help` · `mkdir` `touch` `cp` `mv` `rm` · `cat` `less` `head` `tail` · `>` and `>>` |
 | 3 Search & Pipes | `grep` · `find` · `wc` `sort` `uniq` and `\|` |
 | 4 Permissions & Processes | `chmod` and running scripts · `which` and `PATH` · `ps` `kill` Ctrl-C |
-| 5 Shell Config | `~/.zshrc` / `~/.bashrc` · `alias` · `export` · adding to `PATH` · `source` |
+| 5 Shell Config | `~/.zshrc` / `~/.bashrc` · `alias` · `export` · adding to `PATH` · `source` · the final challenge |
 | 6 Tools | Homebrew (Mac) / apt (WSL) · Oh My Zsh · zoxide, eza, lazygit, lzop · terminal apps · VSCode `code` · WSL files · uv |
 | 7 Git & SSH | `git config` · `ssh-keygen` · GitHub SSH · `gh auth login` · daily `gh` commands |
 

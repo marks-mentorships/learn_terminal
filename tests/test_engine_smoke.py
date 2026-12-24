@@ -15,6 +15,7 @@ import pytest
 import yaml
 from learn_engine import Course, curriculum
 from learn_engine.exercises import seed_exercise
+from learn_engine.quiz import load_topics
 from learn_engine.session import run_verifier
 from typer.testing import CliRunner
 
@@ -27,7 +28,6 @@ LIVE = {
     "homebrew": "needs Homebrew, tree and jq installed on this computer",
     "apt": "needs tree and jq installed with apt on this computer",
     "vscode_code_cmd": "needs VS Code installed on this computer",
-    "uv_python": "needs uv on the login shell's PATH; there is no unsolved state to check",
     "github_ssh": "needs GitHub: logs in with the learner's real SSH key",
     "gh_auth": "needs GitHub: checks the learner's gh login",
 }
@@ -67,6 +67,9 @@ def test_every_item_resolves(platform, monkeypatch):
             assert item.exercise_path.is_file(), item.id
             assert len(item.hints) == 3, item.id
             assert item.verifier in course.verifiers, item.id
+    for topic in load_topics(course.items):
+        for question in topic.questions:  # a Mac learner was never shown the apt lesson, and so on
+            assert course.get_item(question.related_item), f"{question.id} asks about an item hidden on {platform}"
 
 
 def test_list_command(tmp_path, monkeypatch):

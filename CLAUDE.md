@@ -24,7 +24,7 @@ To move to a new engine version:
 | Hints | `hints/stageN/<id>.md`: exactly 3 `## Hint N` sections. Hint 3 gives the commands. |
 | Seed | `seed/<id>/`: starting files, copied to `playground/<id>/` (only exercises that need files) |
 | Reference solution | `tests/solutions/<id>.sh` (exercises that can be checked offline) |
-| Quiz | `quiz/stageN.yaml` |
+| Quiz | `quiz/stageN.yaml` (`quiz/stageN_mac.yaml` or `quiz/stageN_wsl.yaml` for a `platform:` item) |
 | Drawings | `drawings/src/stageN/<id>/NN_name.js`, rendered to `images/stageN/<id>/NN_name.png` |
 
 After writing Markdown, build the HTML: `uv run python build_lessons.py lessons/stageN/<id>.md exercises/stageN/<id>.md`. Commit both. Never edit `.html` by hand.
@@ -47,7 +47,7 @@ Items run in file order. IDs are descriptive, with no number prefix.
   exercise: exercises/stage1/my_exercise.html
   hints:    hints/stage1/my_exercise.md
   verifier: shell
-  quiz: quiz/stage1.yaml   # only on one item per stage
+  quiz: quiz/stage1.yaml   # on one item per stage; see Quizzes for Mac-only and WSL-only questions
   shell_checks:
     rules:
       - {type: path_exists, path: playground/my_exercise/out.txt, kind: file, message: "Run touch out.txt"}
@@ -60,14 +60,14 @@ The handlers are in `verifier/shell.py`. Relative paths start at the course root
 | Type | Fields | Passes when |
 |---|---|---|
 | `path_exists` | `path`, `kind` (`file` default, or `dir`) | the file or folder exists |
-| `path_absent` | `path` | nothing exists at the path |
+| `path_absent` | `path`, or a pattern such as `playground/my_exercise/**/*.tmp` | nothing exists at the path, or nothing matches the pattern (it looks in hidden folders too) |
 | `file_contains` | `path`, `pattern` | the multi-line regex matches the file |
 | `file_mode` | `path`, `mode` | the permission bits equal the mode, such as `"755"` |
 | `answer_equals` | `expected` | `answers/<id>.txt` equals the value |
 | `shell_output` | `cmd`, `expect` | the regex matches the output of `cmd` in the learner's login shell |
 | `command_exists` | `command` | the command is on the learner's PATH |
 
-- Every rule has a `message` that says the fix in one sentence.
+- Every rule has a `message` that says the fix in one sentence. A failed check prints what it found first (`answers/<id>.txt not found`, or what the answer file says), then the message.
 - Check the end state, not the commands. Learners may get there another way.
 - A playground exercise must fail on a fresh seed.
 - Keep regexes anchored so a check cannot pass by accident.
@@ -90,6 +90,8 @@ Read `lessons/stage7/git_config.md`, `exercises/stage7/git_config.md` and `hints
 ## Quizzes
 
 One file per stage, attached to one item of the stage. Copy the format of `quiz/stage7.yaml`.
+
+A question about a Mac-only or WSL-only item goes in `quiz/stageN_mac.yaml` or `quiz/stageN_wsl.yaml`, attached to an item with that `platform:`. The other platform then never sees it. A test checks this.
 
 - `multiple_choice` with four options `a` to `d`, an `explanation`, and a `related_item` that names an item id.
 - The correct option is not the longest one. Spread correct answers across `a`, `b`, `c` and `d`.
@@ -115,7 +117,7 @@ uv run pytest tests/test_engine_smoke.py -k "grep or alias"
 uv run terminal-learn lint                                 # curriculum.yaml, files and quizzes agree
 ```
 
-`tests/test_engine_smoke.py` loads the course through learn_engine. For each offline exercise it checks three things: the checks fail on the fresh seed, `tests/solutions/<id>.sh` exits 0, and the checks then pass. It uses a temp course folder, a temp HOME and bash, so your own rc file, Git config and SSH keys are never touched. Exercises that need GitHub or an installed app are in its `LIVE` list with the reason, and are skipped.
+`tests/test_engine_smoke.py` loads the course through learn_engine. For each offline exercise it checks three things: the checks fail on the fresh seed, `tests/solutions/<id>.sh` exits 0, and the checks then pass. It uses a temp course folder, a temp HOME and bash, so your own rc file, Git config and SSH keys are never touched. Exercises that need GitHub or an installed app are in its `LIVE` list with the reason, and are skipped. `uv_python` does run: it needs the internet, because it installs one small library.
 
 A solution script runs from the course root. Get the answer from the seeded files, as a learner would; do not write the expected value into the script. For the rc file, use `"$HOME/.$(basename "$SHELL")rc"`.
 

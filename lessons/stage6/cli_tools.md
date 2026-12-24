@@ -102,7 +102,7 @@ On older Ubuntu, follow the install steps on lazygit's GitHub page.
 | **?** | Show every key for the panel you are in |
 | **q** | Quit |
 
-Learn the real `git` commands first (stage 7). lazygit is easier once you know what each key does behind the scenes.
+Learn the real `git` commands first. The next course, learn_git_github, teaches them. lazygit is easier once you know what each key does behind the scenes.
 
 ## lzop: fast compression
 

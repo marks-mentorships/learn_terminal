@@ -94,6 +94,19 @@ stages:
   - id: stage_2_files
     title: "Stage 2 — Files"
     items:
+      - id: get_help
+        title: "Get help: man and --help"
+        type: exercise
+        lesson:   lessons/stage2/get_help.html
+        exercise: exercises/stage2/get_help.html
+        hints:    hints/stage2/get_help.md
+        verifier: shell
+        shell_checks:
+          rules:
+            - type: answer_equals
+              expected: "faint-jacket-26"
+              message: "List boxes by size with a flag from man ls, print the biggest file with line numbers (a flag from man cat), and write the word on line 97 into answers/get_help.txt."
+
       - id: mkdir_touch
         title: "mkdir and touch"
         type: exercise
@@ -119,7 +132,7 @@ stages:
         verifier: shell
         shell_checks:
           rules:
-            - {type: file_contains, path: playground/cp_mv_rm/report_backup.txt, pattern: "^Quarterly report \\(draft\\)$", message: "report_backup.txt is missing. Copy it: cp report_draft.txt report_backup.txt"}
+            - {type: file_contains, path: playground/cp_mv_rm/report_backup.txt, pattern: "^Quarterly report \\(draft\\)$", message: "It must be a copy of report_draft.txt. Run: cp report_draft.txt report_backup.txt"}
             - {type: path_exists, path: playground/cp_mv_rm/report_draft.txt, kind: file, message: "report_draft.txt is gone. Use cp (copy), not mv. Press x to reset and retry."}
             - {type: path_exists, path: playground/cp_mv_rm/archive/todo.txt, kind: file, message: "todo.txt is not in archive/ yet. Try: mv todo.txt archive/"}
             - {type: path_absent, path: playground/cp_mv_rm/todo.txt, message: "todo.txt is still in the main folder. mv moves it, cp only copies."}
@@ -175,7 +188,7 @@ stages:
             - type: file_contains
               path: playground/grep/errors.txt
               pattern: '\A(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d ERROR [^\n]*\n)+\Z'
-              message: "playground/grep/errors.txt is missing, or has lines that are not ERROR lines. Run: grep ERROR server.log > errors.txt (inside playground/grep)."
+              message: "It must hold the ERROR lines and nothing else. Run: grep ERROR server.log > errors.txt (inside playground/grep)."
 
       - id: find
         title: "Find files with find"
@@ -223,7 +236,7 @@ stages:
             - type: file_contains
               path: playground/pipes/unique_customers.txt
               pattern: '^\s*25\s*$'
-              message: "playground/pipes/unique_customers.txt is missing or wrong. Run: cut -d, -f2 orders.csv | tail -n +2 | sort | uniq | wc -l > unique_customers.txt (inside playground/pipes)."
+              message: "It must hold one number: how many different customers there are. Run: cut -d, -f2 orders.csv | tail -n +2 | sort | uniq | wc -l > unique_customers.txt (inside playground/pipes)."
 
   - id: stage_4_permissions
     title: "Stage 4 — Permissions & Processes"
@@ -240,7 +253,7 @@ stages:
             - type: file_mode
               path: playground/chmod_run_script/script.sh
               mode: "755"
-              message: "script.sh must be mode 755. Run: chmod 755 script.sh (inside playground/chmod_run_script)."
+              message: "Run: chmod 755 script.sh (inside playground/chmod_run_script)."
             - type: answer_equals
               expected: "LOCK-8642"
               message: "Run ./script.sh and write the code it prints (like LOCK-1234) into answers/chmod_run_script.txt."
@@ -260,7 +273,7 @@ stages:
             - type: file_contains
               path: playground/which_path/where.txt
               pattern: '/playground/which_path/tools/hello-tl$'
-              message: "where.txt is missing or wrong. After adding tools/ to PATH, run: which hello-tl > where.txt (inside playground/which_path)."
+              message: "After adding tools/ to PATH, run: which hello-tl > where.txt (inside playground/which_path)."
 
       - id: processes
         title: "Processes: ps, kill, Ctrl-C"
@@ -338,7 +351,41 @@ stages:
         title: "source: reload your config"
         type: lesson
         file: lessons/stage5/source.html
+
+      - id: final_challenge
+        title: "The final challenge"
+        type: exercise
+        lesson:   lessons/stage5/final_challenge.html
+        exercise: exercises/stage5/final_challenge.html
+        hints:    hints/stage5/final_challenge.md
+        verifier: shell
         quiz: quiz/stage5.yaml
+        shell_checks:
+          rules:
+            - {type: path_exists, path: playground/final_challenge/data, kind: dir, message: "There is no folder named data yet. Make it before you move anything. If data is a file, mv renamed a sales file: press x and start again."}
+            - {type: path_exists, path: playground/final_challenge/data/sales_jan.csv, kind: file, message: "sales_jan.csv is not in data yet. It starts in the project folder."}
+            - {type: path_exists, path: playground/final_challenge/data/sales_feb.csv, kind: file, message: "sales_feb.csv is not in data yet. It is somewhere under downloads."}
+            - {type: path_exists, path: playground/final_challenge/data/sales_mar.csv, kind: file, message: "sales_mar.csv is not in data yet. Search the project for it by name."}
+            - {type: path_absent, path: playground/final_challenge/sales_jan.csv, message: "sales_jan.csv is still in the project folder. Move it into data, do not copy it."}
+            - {type: path_absent, path: playground/final_challenge/downloads/sales_feb.csv, message: "downloads/sales_feb.csv is still there. Move it into data, do not copy it."}
+            - {type: path_absent, path: playground/final_challenge/downloads/old/sales_mar.csv, message: "downloads/old/sales_mar.csv is still there. Move it into data, do not copy it."}
+            - {type: path_absent, path: "playground/final_challenge/**/*.tmp", message: "A file whose name ends in .tmp is left. Search the whole project, hidden folders too, and delete every one."}
+            - {type: path_exists, path: playground/final_challenge/notes/tmp_ideas.txt, kind: file, message: "notes/tmp_ideas.txt is gone, but its name does not end in .tmp. Press x to reset and try again."}
+            - type: file_mode
+              path: playground/final_challenge/make_report.sh
+              mode: "755"
+              message: "Set it to 755, as in stage 4."
+            - type: file_contains
+              path: playground/final_challenge/report.txt
+              pattern: '^Owner: \S'
+              message: "It needs an Owner line with a name. Run ./make_report.sh, do what it asks, then save what it prints in report.txt."
+            - type: file_contains
+              path: playground/final_challenge/report.txt
+              pattern: '^Sales files: 3\nSales rows: 90$'
+              message: "It must count 3 sales files and 90 sales rows. Build it after all three sales files are in data."
+            - type: answer_equals
+              expected: "14-Canada"
+              message: "Write the number of ERROR lines in the two logs, a dash and the country with the most sales rows, like 7-Peru, into answers/final_challenge.txt."
 
   - id: stage_6_tools
     title: "Stage 6 — Tools"
@@ -350,6 +397,7 @@ stages:
         lesson:   lessons/stage6/homebrew.html
         exercise: exercises/stage6/homebrew.html
         hints:    hints/stage6/homebrew.md
+        quiz: quiz/stage6_mac.yaml   # Mac-only questions
         verifier: shell
         shell_checks:
           rules:
@@ -370,6 +418,7 @@ stages:
         lesson:   lessons/stage6/apt.html
         exercise: exercises/stage6/apt.html
         hints:    hints/stage6/apt.md
+        quiz: quiz/stage6_wsl.yaml   # WSL-only questions
         verifier: shell
         shell_checks:
           rules:
@@ -428,10 +477,14 @@ stages:
             - type: command_exists
               command: uv
               message: "`uv` not found. Install it from docs.astral.sh/uv, then open a new terminal tab."
-            - type: shell_output
-              cmd: "uv --version"
-              expect: "uv \\d+\\.\\d+"
-              message: "`uv --version` did not print a version. Open a new tab and try again."
+            - type: path_exists
+              path: playground/uv_python/.venv/pyvenv.cfg
+              kind: file
+              message: "No virtual environment in playground/uv_python yet. Go into that folder, then run: uv venv"
+            - type: file_contains   # the path proves that this environment ran it, not the course's own .venv
+              path: playground/uv_python/out.txt
+              pattern: '^I ran in: .*/playground/uv_python/\.venv$'
+              message: "Inside playground/uv_python, run source .venv/bin/activate, then uv pip install cowsay, then python hello.py > out.txt."
 
   - id: stage_7_git_ssh
     title: "Stage 7 — Git & SSH"

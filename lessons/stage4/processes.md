@@ -114,7 +114,7 @@ $ top
 | Quit | `q` | `q` |
 | Sort by CPU | `top -o cpu` | `top` (default), or press `P` |
 | Sort by memory | `top -o mem` | press `M` |
-| Friendly alternative | **Activity Monitor** app | `htop` (install it in stage 6) |
+| Friendly alternative | **Activity Monitor** app | `htop` (`sudo apt install -y htop`; stage 6 explains `apt`) |
 
 ![A top screen with PID, %CPU and COMMAND rows and a key q to quit, next to a table of Mac and WSL keys for quitting and sorting by CPU or memory.](../../images/stage4/processes/06_top.png)
 

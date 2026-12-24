@@ -9,6 +9,7 @@ The terms of this course, in plain words.
 - **Prompt**: the short text at the start of the line that says the shell is ready. It usually ends with `%` (zsh) or `$` (bash).
 - **Command**: a line you type and run with Enter, such as `ls -la`.
 - **Option (flag)**: an extra word starting with `-` that changes what a command does, such as `-a` in `ls -a`.
+- **Manual page (man page)**: the help text that comes with a command. `man ls` opens the one for `ls`. Press `q` to close it.
 - **WSL**: Windows Subsystem for Linux. It runs a real Linux (Ubuntu) inside Windows.
 
 ## Files and folders
@@ -45,6 +46,8 @@ The terms of this course, in plain words.
 ## Tools, Git and GitHub
 
 - **Package manager**: a tool that installs other programs: Homebrew on Mac, apt on Ubuntu.
+- **Library**: code that somebody else wrote and that your program uses. `uv pip install` adds one.
+- **Virtual environment**: a folder named `.venv` with a Python and the libraries of one project. `source .venv/bin/activate` turns it on, `deactivate` turns it off.
 - **Git**: a tool that records the history of your project.
 - **Commit**: a saved snapshot of your project in Git.
 - **Repository (repo)**: a project folder together with its Git history.

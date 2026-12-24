@@ -1,22 +1,24 @@
 ## Hint 1
 
-The check wants `uv --version` to work in a **fresh** terminal. Start by running exactly that in a new tab. If it prints a version, only `uv python install` is left.
+The order matters: make the environment, turn it on, install, run. Do all of it inside `playground/uv_python`. When you are not sure where you are, look at `pwd` and at the start of your prompt: `(uv_python)` means that your environment is on.
 
 ## Hint 2
 
-The installer is one `curl ... | sh` line from the official uv docs. After it finishes, uv lives in `~/.local/bin`. The installer edits your shell config so that folder is on your PATH, but only **new** terminals see it.
+- `uv venv` makes the `.venv` folder.
+- `source .venv/bin/activate` turns it on. `which python` must then end in `playground/uv_python/.venv/bin/python`.
+- `uv pip install cowsay` adds the library that `hello.py` needs.
+- `python hello.py` prints on the screen. Add `> out.txt` to save it.
 
 ## Hint 3
 
 ```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
+cd ~/learn_terminal/playground/uv_python
+uv venv
+source .venv/bin/activate
+uv pip install cowsay
+python hello.py > out.txt
+cat out.txt
+deactivate
 ```
 
-Open a new tab, then:
-
-```bash
-uv --version
-uv python install
-```
-
-Still `command not found`? Run `source ~/.zshrc` on Mac, or `source ~/.bashrc` on WSL.
+The last line of `out.txt` must end in `playground/uv_python/.venv`. If uv says that an environment already exists, type `n` and go on with the next line.

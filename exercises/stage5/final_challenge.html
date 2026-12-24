@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Exercise: The final challenge</title>
+<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:48px auto;padding:0 24px;color:#1a1a1a;line-height:1.6}
+h1,h2,h3{margin-top:2em}code{background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f0f0f0;padding:16px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+img{max-width:100%;border-radius:6px;margin:16px auto;display:block}
+blockquote{border-left:4px solid #ccc;margin:0;padding:4px 16px;color:#555}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left}th{background:#f0f0f0}</style>
+</head>
+<body>
+<h1>Exercise: The final challenge</h1>
+<h2>Goal</h2>
+<p>A teammate left a project folder in a mess. Get it ready to hand over.</p>
+<p>This page tells you <strong>what</strong> the folder must look like at the end. It does not tell you which commands to type. You know them all from stages 1 to 5.</p>
+<h2>Before you start</h2>
+<p>Open a <strong>second terminal tab</strong>. Mac: <strong>Cmd + T</strong>. Windows: <strong>Ctrl + Shift + T</strong>, pick <strong>Ubuntu</strong>.</p>
+<p>Everything happens inside <code>playground/final_challenge</code>. Nothing on your real computer changes. If something goes wrong, press <code>x</code> in the course window for a fresh copy, then do step 1 again.</p>
+<h2>Steps</h2>
+<p><strong>1. Enter the project and look around.</strong></p>
+<pre><code class="language-bash">cd ~/learn_terminal/playground/final_challenge
+</code></pre>
+<p>Read <code>README.txt</code> first. Then look into every folder, the hidden ones too.</p>
+<p><strong>2. Reach these four end states.</strong> Any order, any commands.</p>
+<ul>
+<li><strong>The sales files are together.</strong> A new folder <code>data</code> holds <code>sales_jan.csv</code>, <code>sales_feb.csv</code> and <code>sales_mar.csv</code>. Move them, do not copy them.</li>
+<li><strong>The junk is gone.</strong> No file whose name ends in <code>.tmp</code> is left anywhere in the project, hidden folders included. Every other file is still there.</li>
+<li><strong>The report is built.</strong> <code>make_report.sh</code> has mode <code>755</code>. A file <code>report.txt</code> in the project folder holds what <code>./make_report.sh</code> prints. The script tells you what it needs.</li>
+<li><strong>Two questions are answered.</strong> How many lines in the two log files contain <code>ERROR</code> in capital letters? Which country has the most rows in the three sales files together? Join the two answers with a dash, like <code>7-Peru</code>, and write that into <code>answers/final_challenge.txt</code> in the course folder.</li>
+</ul>
+<p><strong>3. Check as you go.</strong> After each goal, look at the result before you start the next one.</p>
+<p><strong>4.</strong> Go back to the course window and press <code>v</code>. It lists what passes and what does not. Fix one line at a time, then press <code>v</code> again.</p>
+<h2>What the verifier checks</h2>
+<ul>
+<li><code>data</code> holds the three sales files, and they are gone from their old places.</li>
+<li>No <code>.tmp</code> file is left in the project, hidden folders included. <code>notes/tmp_ideas.txt</code> is still there.</li>
+<li><code>make_report.sh</code> has mode <code>755</code>.</li>
+<li><code>report.txt</code> has an <code>Owner:</code> line with a name, and counts 3 sales files and 90 sales rows.</li>
+<li><code>answers/final_challenge.txt</code> holds the number of <code>ERROR</code> lines, a dash and the country.</li>
+</ul>
+<h2>If it fails</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>./make_report.sh: Permission denied</code></td>
+<td>The file is not runnable yet. Stage 4 has the command.</td>
+</tr>
+<tr>
+<td><code>REPORT_OWNER is not set</code></td>
+<td>The script reads an environment variable. Stage 5 shows how to give one to a program.</td>
+</tr>
+<tr>
+<td><code>No sales files in data/</code></td>
+<td>Finish the first goal, then build the report again.</td>
+</tr>
+<tr>
+<td><code>report.txt does not match yet</code></td>
+<td>You built it too early. Build it again after the sales files are in <code>data</code>.</td>
+</tr>
+<tr>
+<td>The number in your answer is too high</td>
+<td>You also counted lines with a small <code>error</code>. Count <code>ERROR</code> in capitals only.</td>
+</tr>
+<tr>
+<td>The country in your answer is wrong</td>
+<td>Count the rows of all three files together, not of one file.</td>
+</tr>
+<tr>
+<td><code>answers/final_challenge.txt not found</code></td>
+<td>Write the answer from the course folder: <code>cd ~/learn_terminal</code> first.</td>
+</tr>
+<tr>
+<td>You deleted too much, or <code>data</code> is a file</td>
+<td>Press <code>x</code> in the course window, then start again at step 1.</td>
+</tr>
+<tr>
+<td>You are stuck on one goal</td>
+<td>Press <code>h</code> in the course window. It may show all three hints at once, with the full solution last. To solve it yourself, scroll up and read only Hint 1. It names the commands.</td>
+</tr>
+</tbody>
+</table>
+<h2>After you pass</h2>
+<p>You cleaned up a project with no recipe. That is what real work in the terminal looks like.</p>
+<p>You have finished stage 5. Press <code>n</code> to continue. A short quiz comes next.</p>
+</body>
+</html>

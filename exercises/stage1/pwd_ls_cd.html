@@ -43,7 +43,11 @@ ls
 </code></pre>
 <p><code>cat</code> prints what is inside a file. You will learn more about it in a later stage. The secret word is printed on the screen.</p>
 <p><strong>5. Write your answer.</strong></p>
-<p>Go back to the course folder with the same <code>cd</code> command you used in step 1, then type the secret word into the answer file. Replace <code>SECRET-WORD</code> with what you read:</p>
+<p>Go back to the course folder. You are several folders deep now, so the <code>cd learn_terminal</code> from step 1 would fail here. Start the path at <code>~</code>, your home folder. That works from anywhere:</p>
+<pre><code class="language-bash">cd ~/learn_terminal
+</code></pre>
+<p>Is your course folder somewhere else? Put that path after <code>cd</code> instead.</p>
+<p>Then type the secret word into the answer file. Replace <code>SECRET-WORD</code> with what you read:</p>
 <pre><code class="language-bash">echo &quot;SECRET-WORD&quot; &gt; answers/pwd_ls_cd.txt
 </code></pre>
 <p>The <code>&gt;</code> means &ldquo;send the output into this file&rdquo;.</p>

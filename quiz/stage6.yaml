@@ -1,47 +1,5 @@
 topic: stage6
 questions:
-  - id: stage6_01
-    difficulty: easy
-    type: multiple_choice
-    prompt: "You just installed Homebrew, but `brew` says `command not found`. What most likely went wrong?"
-    options:
-      a: "Homebrew only works as admin, so every command has to start with `sudo brew`"
-      b: "Homebrew does not work until you restart your Mac at least once after installing"
-      c: "`/opt/homebrew/bin` is not on your PATH yet. Add the `brew shellenv` line to `~/.zprofile` and open a new tab"
-      d: "Homebrew only works inside Terminal.app, so other terminal apps, such as iTerm2 or VS Code, cannot find the `brew` command"
-    answer: c
-    explanation: |
-      On Apple chip Macs Homebrew installs into `/opt/homebrew`, which is not on the default PATH. The installer prints a `brew shellenv` line that adds it. Homebrew refuses to run with `sudo` on purpose.
-    related_item: homebrew
-
-  - id: stage6_02
-    difficulty: easy
-    type: multiple_choice
-    prompt: "On Ubuntu, `sudo apt install tree` says `Unable to locate package tree`. What do you try first?"
-    options:
-      a: "`sudo apt remove tree`, then install again"
-      b: "`sudo apt update`, then install again"
-      c: "`brew install tree`"
-      d: "`sudo apt upgrade tree`, then install again"
-    answer: b
-    explanation: |
-      `apt update` refreshes the list of packages apt knows about. Until then, a fresh Ubuntu may not know where to find `tree`.
-    related_item: apt
-
-  - id: stage6_03
-    difficulty: medium
-    type: multiple_choice
-    prompt: "In WSL, where should you keep your projects for the best speed?"
-    options:
-      a: "`/mnt/c/Users/you/Documents`, so Windows apps can open them"
-      b: "`/mnt/c/Users/you/Desktop`, where they are easy to find"
-      c: "It makes no difference"
-      d: "`~/projects` inside Ubuntu"
-    answer: d
-    explanation: |
-      Files under `/mnt/c` live on the Windows file system. Reading them from Ubuntu is much slower, which hurts Git and Python tools that touch thousands of small files. Your Ubuntu home folder (`~`) is fast.
-    related_item: wsl_filesystem
-
   - id: stage6_04
     difficulty: medium
     type: multiple_choice
@@ -83,3 +41,17 @@ questions:
     explanation: |
       zoxide remembers the folders you visit. When the name is not a real path here, it jumps to the best match it has seen. It only knows folders you visited after you installed it.
     related_item: cli_tools
+
+  - id: stage6_08
+    difficulty: medium
+    type: multiple_choice
+    prompt: "Yesterday you installed a library in a project's `.venv`. Today, in a new tab, `python` does not find it. What do you type?"
+    options:
+      a: "`uv venv`, because an environment is deleted when you close the tab"
+      b: "`uv python install`, because every new tab needs its own Python"
+      c: "`uv pip install` again, because a library only stays until you close the tab"
+      d: "`source .venv/bin/activate`, because a new tab starts with it off"
+    answer: d
+    explanation: |
+      Activating changes `PATH` only in the window where you typed it. The environment and its libraries are still in the `.venv` folder. Option a would offer to replace it with an empty one.
+    related_item: uv_python
