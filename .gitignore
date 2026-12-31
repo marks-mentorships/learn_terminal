@@ -13,3 +13,4 @@ answers/*
 !answers/.gitkeep
 node_modules/
 build/
+tutor-state.md
